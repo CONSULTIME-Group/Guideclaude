@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide Claude Avancé — Équipe Consultime</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',Arial,sans-serif;background:#F4F6FA;color:#222;line-height:1.65}
+/* HEADER */
+.hdr{background:#2A4290;padding:52px 48px 40px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;left:0;top:0;width:7px;height:100%;background:#13B5EA}
+.hdr h1{font-size:30px;font-weight:700;color:#fff;margin-bottom:8px}
+.hdr .sub{font-size:15px;color:#9AB8FF}
+.hdr .meta{margin-top:14px;font-size:12px;color:#6A88BB}
+.badge{display:inline-block;background:#13B5EA;color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-left:8px}
+/* NAV */
+/* ── DOUBLE NAVBAR ── */
+.nav-wrapper{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+.nav-row{display:flex;align-items:center;padding:0 36px;overflow-x:auto;gap:0;border:none}
+.nav-row--claude{background:#F7F9FC;border-bottom:1px solid #E8ECF4}
+.nav-row--fi{background:#fff;border-bottom:2px solid #E8ECF4}
+.nav-row-label{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding:0 14px 0 2px;flex-shrink:0}
+.nav-row--claude .nav-row-label{color:#aaa}
+.nav-row--fi .nav-row-label{color:#2A4290;opacity:.8}
+.nav-row a{padding:9px 13px;font-size:12.5px;font-weight:500;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;transition:all .15s}
+.nav-row--claude a{color:#666}
+.nav-row--claude a:hover{color:#2A4290}
+.nav-row--claude a.on{color:#2A4290;border-bottom-color:#13B5EA}
+.nav-row--fi a{color:#2A4290;opacity:.7}
+.nav-row--fi a:hover{opacity:1}
+.nav-row--fi a.on{opacity:1;border-bottom-color:#13B5EA}
+.nav-util{margin-left:auto;font-size:11.5px!important;color:#bbb!important;opacity:1!important;font-style:italic;padding-right:4px!important}
+/* SKILL DOWNLOAD */
+.skill-dl-block{background:#F0F4FF;border:1px solid #C8D8FF;border-radius:10px;padding:18px 22px;margin:20px 0}
+.skill-dl-block h4{margin:0 0 6px;font-size:13px;color:#2A4290;font-weight:700}
+.skill-dl-block p{margin:0 0 12px;font-size:12.5px;color:#555;line-height:1.5}
+.skill-dl-links{display:flex;flex-wrap:wrap;gap:8px}
+.skill-dl-link{display:inline-flex;align-items:center;gap:6px;background:#2A4290;color:#fff;text-decoration:none;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:600;transition:background .15s}
+.skill-dl-link:hover{background:#1a2f6e}
+.skill-dl-link svg{flex-shrink:0}
+/* LAYOUT */
+.wrap{max-width:1000px;margin:0 auto;padding:40px 24px 80px}
+.sec{background:#fff;border-radius:14px;padding:38px 42px;margin-bottom:24px;box-shadow:0 1px 5px rgba(0,0,0,.06)}
+.sec-title{font-size:21px;font-weight:700;color:#2A4290;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.sec-lead{font-size:14px;color:#888;margin-bottom:28px;padding-bottom:16px;border-bottom:1.5px solid #EEF2FF}
+h3{font-size:15px;font-weight:600;color:#222;margin:28px 0 10px}
+h4{font-size:13px;font-weight:600;color:#444;margin:14px 0 6px}
+p{font-size:14px;color:#444;margin-bottom:10px}
+ul,ol{padding-left:20px;margin:8px 0}
+li{font-size:14px;color:#444;margin-bottom:5px}
+code{background:#EEF2FF;color:#2A4290;padding:2px 7px;border-radius:4px;font-size:12px;font-family:'Courier New',monospace}
+a{color:#13B5EA}
+/* CODE BLOCK */
+.cb{background:#1A2535;border-radius:10px;padding:20px 24px;margin:12px 0;overflow-x:auto}
+.cb pre{font-family:'Courier New',monospace;font-size:12px;line-height:1.8;color:#C8D8F0;white-space:pre-wrap}
+.clbl{font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 5px}
+.cm{color:#5A7A9A}.ck{color:#79D4F0}.cv{color:#B5EAD7}.ct{color:#F9C74F}
+.copy-btn{display:inline-block;margin-top:8px;padding:5px 14px;font-size:11px;font-weight:600;border:1px solid #444;color:#aaa;border-radius:6px;cursor:pointer;transition:all .2s}
+.copy-btn:hover{background:#2A4290;border-color:#2A4290;color:#fff}
+.copy-btn.done{background:#27AE60;border-color:#27AE60;color:#fff}
+/* ANATOMY TABLE */
+.anatomy{border:1px solid #D8E4F0;border-radius:10px;overflow:hidden;margin:14px 0}
+.arow{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid #EEF4FF}
+.arow:last-child{border-bottom:none}
+.albl{padding:14px 16px;background:#EEF4FF;font-size:12px;font-weight:700;color:#2A4290;display:flex;align-items:flex-start;padding-top:15px}
+.adesc{padding:14px 16px;font-size:13px;color:#333}
+.adesc em{display:block;font-size:12px;color:#888;font-style:normal;margin-top:4px}
+/* RULE CARDS */
+.rule-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.rule-card{background:#F7F9FF;border-radius:10px;padding:18px;border-top:4px solid #13B5EA}
+.rnum{width:28px;height:28px;background:#13B5EA;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-bottom:10px}
+.rule-card h4{font-size:13px;font-weight:600;color:#2A4290;margin:0 0 6px}
+.rule-card p{font-size:12px;color:#555;margin:0}
+/* CHALLENGE STEPS */
+.steps{margin:16px 0}
+.step{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+.snum{width:28px;height:28px;background:#2A4290;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px}
+.stxt{font-size:14px;color:#333;line-height:1.6}
+.stxt strong{color:#2A4290}
+/* PROJECT CARDS */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.proj-card{border-radius:10px;padding:20px;border:1px solid #E0E8FF;background:#FAFBFF}
+.proj-card h4{font-size:14px;font-weight:600;color:#2A4290;margin-bottom:8px}
+.proj-card p{font-size:13px;color:#555;margin-bottom:10px}
+.file-tags{display:flex;flex-wrap:wrap;gap:5px}
+.ftag{font-size:11px;background:#EEF4FF;color:#2A4290;padding:2px 8px;border-radius:4px;font-weight:500}
+/* SKILL BOX */
+.skill-example{background:#F0FBF5;border:1px solid #A9DFBF;border-radius:10px;padding:20px 24px;margin:16px 0}
+.skill-example h4{color:#1A7A40;margin-bottom:10px}
+/* PROMPT GRID */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pcard{border-radius:10px;border:1px solid #E8E8E8;overflow:hidden}
+.phead{padding:10px 14px;font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.3px}
+.phead.cyan{background:#13B5EA}
+.phead.orange{background:#F68929}
+.phead.green{background:#27AE60}
+.phead.purple{background:#6C3483}
+.phead.teal{background:#0E6655}
+.phead.red{background:#C0392B}
+.pbody{padding:14px;font-size:12px;color:#333;line-height:1.65;background:#FAFAFA;font-style:italic}
+/* FICHE HEADER */
+.fiche-hdr{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#fff;flex-shrink:0}
+.av-cyan{background:#13B5EA}
+.av-orange{background:#F68929}
+.av-green{background:#27AE60}
+.av-purple{background:#6C3483}
+.av-teal{background:#0E6655}
+.fiche-name{font-size:17px;font-weight:700;color:#2A4290}
+.fiche-role{font-size:13px;color:#888}
+/* TABLE */
+table.std{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+table.std th{background:#2A4290;color:#fff;padding:10px 14px;text-align:left;font-weight:600}
+table.std td{padding:9px 14px;border-bottom:1px solid #F0F0F0}
+table.std tr:nth-child(even) td{background:#F9FAFC}
+/* MAINTENANCE */
+.maint-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.mc{border-radius:10px;padding:18px;border:1px solid #E8E8E8;background:#FAFAFA}
+.mc h4{font-size:13px;font-weight:600;color:#333;margin-bottom:8px}
+.mc p{font-size:12px;color:#666;line-height:1.6;margin:0}
+.mbadge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-bottom:8px}
+.mb-w{background:#FEF3E7;color:#C06000}
+.mb-m{background:#EEF4FF;color:#2A4290}
+.mb-q{background:#EDFAF1;color:#1A7A40}
+/* ALERTS */
+.warn{background:#FFF5E6;border:1px solid #F68929;border-radius:8px;padding:12px 16px;font-size:13px;color:#7A4000;margin:14px 0}
+.info{background:#EBF4FB;border:1px solid #13B5EA;border-radius:8px;padding:12px 16px;font-size:13px;color:#0E4D7A;margin:14px 0}
+/* EXEMPLES */
+.ex-wrap{border:1px solid #E0E0E0;border-radius:10px;overflow:hidden;margin:14px 0}
+.ex-prompt{background:#FFF8F8;padding:16px 20px;border-bottom:1px solid #E0E0E0}
+.ex-output{background:#F0FBF5;padding:16px 20px}
+.ex-label-p{font-size:10px;font-weight:700;color:#C0392B;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.ex-label-o{font-size:10px;font-weight:700;color:#1A7A40;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+/* FEED */
+.feed-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:16px 0}
+.feed-card{border-radius:10px;padding:20px;border:1px solid #E8E8E8;background:#FAFAFA}
+.feed-card .fc-icon{font-size:14px;font-weight:700;margin-bottom:8px;color:#2A4290}
+.feed-card h4{font-size:13px;font-weight:600;color:#333;margin-bottom:8px}
+.feed-card ul{padding-left:16px;margin:0}
+.feed-card li{font-size:12px;color:#555;margin-bottom:5px;line-height:1.5}
+.success{background:#EDFAF1;border:1px solid #A9DFBF;border-radius:8px;padding:12px 16px;font-size:13px;color:#1A5E36;margin:14px 0}
+footer{text-align:center;padding:32px;font-size:12px;color:#999}
+@media(max-width:700px){
+  .rule-grid,.proj-grid,.pgrid,.maint-grid{grid-template-columns:1fr}
+  .arow{grid-template-columns:1fr}
+  .albl{border-bottom:1px solid #E8E8E8}
+  nav{padding:0 16px}
+  .hdr{padding:32px 20px 24px}
+  .wrap{padding:24px 16px 60px}
+  .sec{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>Guide Claude — Niveau Avancé <span class="badge">v5</span></h1>
+  <p class="sub">Équipe Consultime / FI / FE / FC</p>
+  <div class="meta">Mars 2026 — Usage interne — Maintenu par Jérémie Martinot</div>
+</div>
+
+<div class="nav-wrapper">
+  <div class="nav-row nav-row--claude">
+    <span class="nav-row-label">Utiliser Claude</span>
+    <a href="#fondamentaux" class="on">Fondamentaux</a>
+    <a href="#prompt">Prompt</a>
+    <a href="#challenge">Auto-challenge</a>
+    <a href="#projets">Projets</a>
+    <a href="#skills">Skills</a>
+    <a href="#alimentation" class="nav-util">Entretien</a>
+  </div>
+  <div class="nav-row nav-row--fi">
+    <span class="nav-row-label">Fiches métier</span>
+    <a href="#selena">Séléna</a>
+    <a href="#houria">Houria</a>
+    <a href="#olivier">Olivier</a>
+    <a href="#sd">Commerciaux SD</a>
+    <a href="#gestion">Gestion</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ══════ 1. FONDAMENTAUX ══════ -->
+<div class="sec" id="fondamentaux">
+  <div class="sec-title">⚡ Fondamentaux</div>
+  <div class="sec-lead">Ce que Claude est, ce qu'il n'est pas, et pourquoi la qualité du résultat dépend surtout de vous.</div>
+
+  <p>Claude est un modèle de langage. Il prédit le texte le plus probable en réponse à votre instruction. <strong>Il ne pense pas — il génère.</strong> Si votre instruction est vague, il remplit les blancs avec des hypothèses. Si elle est précise, il exécute précisément.</p>
+  <p><strong>Conséquence directe : 80% de la qualité du résultat vient de la qualité de votre instruction.</strong></p>
+
+  <h3>Les 4 leviers de qualité</h3>
+  <div class="rule-grid">
+    <div class="rule-card"><div class="rnum">1</div><h4>Contexte</h4><p>Qui parle, à qui, dans quel cadre. Sans contexte, Claude invente le sien.</p></div>
+    <div class="rule-card"><div class="rnum">2</div><h4>Tâche précise</h4><p>Un verbe d'action clair : "Rédige", "Analyse", "Liste", "Compare" — jamais "Aide-moi sur".</p></div>
+    <div class="rule-card"><div class="rnum">3</div><h4>Contraintes</h4><p>Ce qu'il ne doit PAS faire est aussi important que ce qu'il doit faire.</p></div>
+    <div class="rule-card"><div class="rnum">4</div><h4>Format de sortie</h4><p>Email, tableau, liste, Word ? Sans précision, le format sera arbitraire.</p></div>
+  </div>
+
+  <h3>Ce que Claude ne fait pas seul</h3>
+  <ul>
+    <li><strong>Accéder à vos outils</strong> (BO FI, Orion, CRM) — collez les données dans le message</li>
+    <li><strong>Mémoriser entre conversations</strong> — sauf dans un Projet configuré (voir section Projets)</li>
+    <li><strong>Vérifier ses propres chiffres</strong> — validez toujours les données factuelles critiques</li>
+    <li><strong>Remplacer un avis juridique ou financier</strong> — il conseille, il ne valide pas</li>
+  </ul>
+
+  <div class="info">💡 <strong>Accès :</strong> <a href="https://claude.ai" target="_blank">claude.ai</a> — compte avec votre email professionnel. Les Projets configurés apparaissent dans la barre latérale gauche.</div>
+</div>
+
+<!-- ══════ 2. CONSTRUIRE UN PROMPT ══════ -->
+<div class="sec" id="prompt">
+  <div class="sec-title">🏗️ Construire un prompt efficace</div>
+  <div class="sec-lead">La structure RÔLE + CONTEXTE + TÂCHE + RÈGLES + FORMAT. À mémoriser et appliquer systématiquement.</div>
+
+  <h3>Anatomie d'un prompt complet</h3>
+  <div class="anatomy">
+    <div class="arow"><div class="albl">RÔLE</div><div class="adesc">Qui est Claude dans cette tâche ? Quelle expertise ? <em>Ex : "Tu es un expert en réponses aux appels d'offres publics français, spécialisé sourcing freelance IT."</em></div></div>
+    <div class="arow"><div class="albl">CONTEXTE</div><div class="adesc">Situation, données disponibles, ce que Claude doit savoir. <em>Ex : "Entité répondante : FI (Consultime). Titulaires CANUT, DINUM, EDF. Voici le RC : [coller]"</em></div></div>
+    <div class="arow"><div class="albl">TÂCHE</div><div class="adesc">L'action précise avec un verbe clair. <em>Ex : "Produis une fiche de qualification GO/NO-GO structurée."</em></div></div>
+    <div class="arow"><div class="albl">RÈGLES</div><div class="adesc">Ce qu'il ne doit PAS faire. Numérotées. <em>Ex : "1. Jamais de NO-GO sans justification. 2. Ne pas inventer de chiffres absents du RC."</em></div></div>
+    <div class="arow"><div class="albl">FORMAT</div><div class="adesc">Structure exacte de la sortie. <em>Ex : "Format : DÉCISION / SCORE / CRITÈRES / POINTS FORTS / RISQUES / PROCHAINE ACTION"</em></div></div>
+  </div>
+
+  <h3>Exemple complet — Qualification AO (copiable)</h3>
+  <div class="clbl">❌ Prompt faible — résultat générique garanti</div>
+  <div class="cb"><pre>"Analyse cet AO et dis-moi si on doit répondre."</pre></div>
+
+  <div class="clbl">✅ Prompt structuré — résultat exploitable directement</div>
+  <div class="cb" id="prompt-ao"><pre><span class="cm">## RÔLE</span>
+<span class="cv">Tu es un expert en réponses aux AO publics français, spécialisé
+dans le sourcing et la mise à disposition de freelances IT.</span>
+
+<span class="cm">## CONTEXTE</span>
+<span class="cv">Entité : Freelance-Informatique.fr (FI) — Consultime / Groupe Freeland.
+Titulaires : CANUT, DINUM, EDF, RTE, RATP.
+Valeur ajoutée : sourcing actif 24-48h, vivier qualifié, accompagnement bout en bout.</span>
+
+<span class="cm">## TÂCHE</span>
+<span class="cv">Analyse le règlement de consultation ci-dessous. Produis une fiche de qualification.</span>
+
+<span class="cm">## RÈGLES</span>
+<span class="cv">1. Jamais de NO-GO sans justification précise et chiffrée
+2. Ne pas inventer d'informations absentes du RC
+3. Signaler si des informations critiques manquent
+4. Être direct — pas d'introduction ni de conclusion générique</span>
+
+<span class="cm">## FORMAT DE SORTIE</span>
+<span class="cv">DÉCISION : GO / NO-GO / À APPROFONDIR
+SCORE ADÉQUATION : X/100
+CRITÈRES DE NOTATION : [tableau critère | pondération]
+NOS POINTS FORTS : [3 éléments max]
+RISQUES : [liste]
+PROCHAINE ACTION : [une action concrète]</span>
+
+<span class="cm">## RC À ANALYSER</span>
+<span class="ct">[Coller ici le contenu du règlement de consultation]</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('prompt-ao',this)">Copier ce prompt</button>
+
+  <h3>Techniques avancées</h3>
+
+  <h4>Balises XML — séparer les données des instructions</h4>
+  <p>Claude comprend mieux quand les données et les directives sont séparées.</p>
+  <div class="cb"><pre><span class="ct">&lt;contexte&gt;</span>
+<span class="cv">Email reçu du prospect : [coller l'email]</span>
+<span class="ct">&lt;/contexte&gt;</span>
+
+<span class="ct">&lt;instructions&gt;</span>
+<span class="cv">Rédige une réponse en 5 lignes max. Ton direct. CTA : fixer un RDV de 20 min.</span>
+<span class="ct">&lt;/instructions&gt;</span></pre></div>
+
+  <h4>Variables — réutiliser un prompt</h4>
+  <p>Utilisez <code>{{VARIABLE}}</code> pour les éléments qui changent à chaque usage.</p>
+  <div class="cb"><pre><span class="cv">Rédige un message LinkedIn de 1ère approche pour {{PRENOM}},
+{{FONCTION}} chez {{ENTREPRISE}} ({{TAILLE}} salariés, secteur {{SECTEUR}}).
+Objectif : 20 min d'échange sur leurs besoins en freelances IT.
+Ton direct, humain, zéro jargon. Max 5 lignes.</span></pre></div>
+
+  <h4>Few-shot — montrer des exemples</h4>
+  <p>Quand le style est difficile à décrire, montrez 2-3 exemples Input → Output avant la vraie demande.</p>
+</div>
+
+<!-- ══════ 3. AUTO-CHALLENGE ══════ -->
+<div class="sec" id="challenge">
+  <div class="sec-title">🔁 Auto-challenge — Forcer Claude à se relire</div>
+  <div class="sec-lead">La technique la plus puissante et la moins utilisée. Claude peut évaluer et améliorer ses propres réponses avant de vous les livrer.</div>
+
+  <p>Par défaut, Claude produit une première réponse et s'arrête. Avec les bonnes instructions, il peut <strong>d'abord analyser, puis produire, puis se critiquer lui-même, puis livrer une version finale améliorée</strong> — le tout dans une seule requête.</p>
+
+  <h3>Pattern 1 — Analyse avant production</h3>
+  <p>Forcer Claude à réfléchir AVANT d'écrire. Indispensable pour les mémoires techniques, les emails importants, les analyses AO.</p>
+  <div class="cb" id="pattern1"><pre><span class="cv">Avant de rédiger, commence par analyser :
+1. Quel est l'objectif réel de ce [document/email/analyse] ?
+2. Quels sont les risques de mal répondre ?
+3. Quelle structure sera la plus convaincante pour ce public ?
+
+Ensuite seulement, rédige [le livrable].</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('pattern1',this)">Copier</button>
+
+  <h3>Pattern 2 — Critique puis amélioration</h3>
+  <p>Demander à Claude de produire, puis de critiquer sa propre production, puis de livrer une version améliorée.</p>
+  <div class="cb" id="pattern2"><pre><span class="cv">Rédige [le livrable].
+
+Ensuite, fais une relecture critique :
+- Qu'est-ce qui manque de précision ?
+- Qu'est-ce qui pourrait être mal interprété ?
+- Qu'est-ce qui est trop générique ou trop long ?
+
+Enfin, produis une VERSION FINALE améliorée en tenant compte de tes propres remarques.
+Présente uniquement la version finale.</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('pattern2',this)">Copier</button>
+
+  <h3>Pattern 3 — Plusieurs versions + recommandation</h3>
+  <p>Utile pour les emails ou messages commerciaux. Claude produit plusieurs variantes, les évalue, et recommande la meilleure.</p>
+  <div class="cb" id="pattern3"><pre><span class="cv">Rédige 3 versions de [email/message] :
+- Version A : directe, courte (3-4 lignes)
+- Version B : avec un angle valeur ajoutée (5-6 lignes)
+- Version C : avec une question ouverte pour provoquer la réponse
+
+Puis évalue chaque version sur : impact probable / risque de rejet / adéquation à l'objectif.
+
+Indique laquelle tu recommandes et pourquoi.</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('pattern3',this)">Copier</button>
+
+  <h3>Pattern 4 — Devil's advocate (angle mort)</h3>
+  <p>Forcer Claude à trouver les faiblesses de votre propre position. Très utile avant une soutenance ou une négociation.</p>
+  <div class="cb" id="pattern4"><pre><span class="cv">Voici notre proposition / mémoire / argumentaire :
+[coller le contenu]
+
+Joue le rôle de l'acheteur / jury / client le plus difficile possible.
+Identifie les 5 faiblesses les plus probables qu'il va soulever.
+Pour chaque faiblesse, propose la réponse optimale à préparer.</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('pattern4',this)">Copier</button>
+
+  <h3>Exemple complet bout-en-bout — Mémoire technique AO</h3>
+  <div class="cb" id="pattern-full"><pre><span class="cm">## RÔLE</span>
+<span class="cv">Tu es un expert en rédaction de mémoires techniques pour les AO publics,
+spécialisé intermédiation freelance IT.</span>
+
+<span class="cm">## TÂCHE EN 3 ÉTAPES</span>
+
+<span class="cm">ÉTAPE 1 — Analyse (ne pas encore rédiger)</span>
+<span class="cv">Lis le critère de notation suivant et réponds :
+- Quel est l'attendu implicite du jury ?
+- Quels mots-clés du critère doit-on retrouver dans la réponse ?
+- Quelle est notre principale différence concurrentielle sur ce point ?
+Critère : [coller le critère]</span>
+
+<span class="cm">ÉTAPE 2 — Rédaction</span>
+<span class="cv">Sur la base de ton analyse, rédige la section du mémoire.
+300-400 mots. Ton professionnel, exemples concrets (CANUT, DINUM, EDF).
+Pas d'introduction générique. Commencer directement par un argument fort.</span>
+
+<span class="cm">ÉTAPE 3 — Auto-critique</span>
+<span class="cv">Relis ce que tu viens d'écrire et note :
+- 2 points forts
+- 1 point à renforcer
+Puis livre la version finale intégrant cette amélioration.</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('pattern-full',this)">Copier ce prompt complet</button>
+
+  <div class="success">✅ <strong>Règle d'or :</strong> Plus la tâche est importante (mémoire AO, email client clé, analyse stratégique), plus il faut forcer l'auto-challenge. Pour les tâches simples, un prompt standard suffit.</div>
+</div>
+
+<div class="sec" id="creer-prompt">
+  <div class="sec-title">✍️ Créer et améliorer ses prompts</div>
+  <div class="sec-lead">Pas besoin de maîtriser la structure RÔLE+CONTEXTE+TÂCHE pour bien démarrer — Claude peut écrire le prompt à votre place. Et si un prompt ne fonctionne pas, il peut le diagnostiquer.</div>
+
+  <h3>Le prompt pour créer un prompt</h3>
+Je vais te décrire une tâche que je fais régulièrement. Tu vas me produire un prompt
+structuré et réutilisable que je pourrai utiliser à chaque fois.
+
+Le prompt doit suivre cette structure :
+- RÔLE : qui est Claude dans cette tâche
+- CONTEXTE : informations de fond à savoir
+- TÂCHE : ce qu'il doit faire précisément
+- RÈGLES : ce qu'il ne doit PAS faire (3 règles max)
+- FORMAT DE SORTIE : structure exacte attendue
+- VARIABLES : les éléments que je changerai à chaque utilisation (format {{VARIABLE}})
+
+Ma tâche : [décris en 2-3 lignes ce que tu fais régulièrement]
+
+Produis d'abord le prompt, puis explique en 2 lignes pourquoi tu as fait ces choix.</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('meta-prompt',this)">Copier ce prompt</button>
+
+  <h3>Exemple complet — un SD crée son prompt de relance</h3>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Ce que le commercial colle dans Claude</div>
+      <p>Ma tâche : Je relance régulièrement des prospects qui ont eu un RDV avec moi mais qui n'ont pas donné suite depuis 1-2 semaines. Je veux un email court qui apporte une info utile (un profil dispo, une info marché) et qui les incite à reprendre contact sans être insistant. Je travaille pour Freelance-Informatique.fr, sourcing de freelances IT.</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Prompt structuré produit par Claude</div>
+      <p><strong>RÔLE :</strong> Tu es un commercial B2B expert en relance de prospects dans le domaine du sourcing de freelances IT.</p>
+      <p><strong>CONTEXTE :</strong> Freelance-Informatique.fr — intermédiation freelance IT premium, réactivité 48h, titulaires CANUT. La valeur ajoutée : profils qualifiés, pas d'engagement volume.</p>
+      <p><strong>TÂCHE :</strong> Rédige un email de relance après {{DURÉE_SILENCE}} de silence suite à un RDV avec {{PRENOM_PROSPECT}}, {{FONCTION}} chez {{ENTREPRISE}}. Leur besoin identifié : {{BESOIN}}.</p>
+      <p><strong>RÈGLES :</strong><br>
+      1. Apporter une valeur concrète : choisir entre {{ANGLE}} (profil dispo / tension marché / actualité sectorielle)<br>
+      2. Jamais insistant — une seule question ouverte en CTA<br>
+      3. Max 6 lignes, pas d'emojis</p>
+      <p><strong>FORMAT :</strong> Objet email + Corps email</p>
+    </div>
+  </div>
+
+  <h3>Améliorer un prompt qui a mal fonctionné</h3>
+  <p>Si un prompt donne un résultat décevant, ne l'abandonnez pas — demandez à Claude de le diagnostiquer.</p>
+  <div class="cb" id="debug-prompt"><pre><span class="cv">Voici un prompt que j'ai utilisé :
+[coller le prompt]
+
+Voici le résultat obtenu (que je n'ai pas aimé) :
+[coller ou décrire le résultat]
+
+Ce que j'attendais à la place :
+[décrire en 2-3 lignes le résultat idéal]
+
+Identifie ce qui ne va pas dans le prompt et propose une version corrigée.</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('debug-prompt',this)">Copier</button>
+
+  <h3>Sauvegarder vos meilleurs prompts</h3>
+  <p>Un prompt qui fonctionne bien est un actif. Trois façons de le conserver :</p>
+  <ul>
+    <li><strong>Dans votre Projet Claude</strong> — coller les prompts validés dans les "Project instructions" avec la mention "Prompts à réutiliser :"</li>
+    <li><strong>Dans un fichier Notion ou Word</strong> — un fichier par rôle, organisé par tâche</li>
+    <li><strong>Directement dans le skill</strong> — vous ouvrez le fichier, vous ajoutez l'exemple, vous uploadez la version mise à jour dans votre Projet</li>
+  </ul>
+
+  <div class="success">✅ <strong>Règle :</strong> Si vous utilisez le même prompt plus de 3 fois, il doit être sauvegardé. Si Claude le produit mieux que vous, demandez-lui de l'écrire.</div>
+</div>
+
+</div>
+<div class="sec" id="projets">
+  <div class="sec-title">📁 Projets Claude</div>
+  <div class="sec-lead">Les Projets sont des espaces de travail avec un contexte permanent. Sans Projet, Claude repart de zéro à chaque conversation.</div>
+
+  <h3>Pourquoi créer un Projet ?</h3>
+  <p>Sans Projet : à chaque nouvelle conversation, vous devez réexpliquer qui vous êtes, ce que fait FI, quels sont vos AO actifs, vos outils, votre équipe. Avec un Projet : tout ce contexte est chargé automatiquement. <strong>Vous gagnez 5-10 min par conversation et vous obtenez des réponses beaucoup plus précises.</strong></p>
+
+  <h3>Exemples de Projets à créer — un par rôle</h3>
+  <p>Chaque membre crée son propre Projet Claude. Voici les configurations recommandées. Les skills téléchargeables sont disponibles dans chaque fiche métier ci-dessous.</p>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <h4>📗 Sourcing Délégué FI</h4>
+      <p>Pour la qualification de besoins clients, la présentation de profils, la prospection et le suivi de missions.</p>
+      <div class="file-tags"><span class="ftag">freeland-prospection.skill</span><span class="ftag">freeland-email.skill</span></div>
+    </div>
+    <div class="proj-card">
+      <h4>📘 Abonnements ESN (Olivier)</h4>
+      <p>Pour la prospection ESN, la préparation de RDV, l'activation des testeurs et le benchmark concurrentiel.</p>
+      <div class="file-tags"><span class="ftag">freeland-prospection.skill</span></div>
+    </div>
+    <div class="proj-card">
+      <h4>📙 Appels d'offres (Houria)</h4>
+      <p>Pour la qualification GO/NO-GO, la rédaction de mémoires techniques et la préparation de soutenances.</p>
+      <div class="file-tags"><span class="ftag">ao-response.skill</span></div>
+    </div>
+    <div class="proj-card">
+      <h4>📒 Produit & Nurturing (Séléna)</h4>
+      <p>Pour les user stories, les briefs dev, les séquences nurturing freelances et clients.</p>
+      <div class="file-tags"><span class="ftag">freeland-email.skill</span></div>
+    </div>
+    <div class="proj-card">
+      <h4>📕 Gestion & Facturation</h4>
+      <p>Pour les DC4, relances et specs Orion. Skill à construire soi-même — voir fiche Gestion.</p>
+      <div class="file-tags"><span class="ftag">freeland-email.skill</span><span class="ftag">orion-gestion.skill (à créer)</span></div>
+    </div>
+  </div>
+
+  <div class="warn">⚠️ <strong>Important :</strong> Les Projets sont individuels — chaque membre crée et gère son propre espace. Ne pas uploader de données confidentielles (données RH nominatives, coordonnées bancaires, mots de passe) dans les fichiers du Projet.</div>
+</div>
+
+<!-- ══════ 5. SKILLS ══════ -->
+  <div class="sec-lead">Schéma annoté de l'interface pour créer un Projet, uploader un Skill, et naviguer efficacement.</div>
+
+  <h3>Vue générale de l'interface</h3>
+  <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px;border:1px solid #E0E0E0;margin:14px 0">
+    <!-- Fond général -->
+    <rect width="900" height="420" fill="#F8F9FA" rx="10"/>
+    <!-- Sidebar -->
+    <rect x="0" y="0" width="220" height="420" fill="#1A1A2E" rx="10 0 0 10"/>
+    <rect x="220" y="0" width="1" height="420" fill="#333"/>
+    <!-- Logo -->
+    <text x="20" y="35" fill="#13B5EA" font-size="14" font-weight="700" font-family="Arial">claude.ai</text>
+    <!-- New conversation -->
+    <rect x="14" y="50" width="192" height="36" fill="#2A4290" rx="6"/>
+    <text x="26" y="73" fill="white" font-size="12" font-family="Arial">✏️  Nouvelle conversation</text>
+    <!-- Section projets -->
+    <text x="14" y="108" fill="#888" font-size="10" font-family="Arial" font-weight="700">MES PROJETS</text>
+    <rect x="14" y="116" width="192" height="30" fill="#252540" rx="5"/>
+    <text x="24" y="135" fill="#A0B4FF" font-size="11" font-family="Arial">📗 Freeland FI / FE / FC</text>
+    <rect x="14" y="150" width="192" height="30" fill="#252540" rx="5"/>
+    <text x="24" y="169" fill="#A0B4FF" font-size="11" font-family="Arial">📘 Sourcing SD FI</text>
+    <rect x="14" y="184" width="192" height="30" fill="#1A1A2E" rx="5"/>
+    <text x="24" y="203" fill="#666" font-size="11" font-family="Arial">📕 SEO / Audit</text>
+    <!-- New project button -->
+    <rect x="14" y="222" width="192" height="28" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="4,2" rx="5"/>
+    <text x="72" y="240" fill="#888" font-size="11" font-family="Arial">+ Nouveau Projet</text>
+    <!-- Chats récents -->
+    <text x="14" y="272" fill="#888" font-size="10" font-family="Arial" font-weight="700">CONVERSATIONS</text>
+    <text x="14" y="292" fill="#666" font-size="11" font-family="Arial">Qualification AO DINUM</text>
+    <text x="14" y="312" fill="#666" font-size="11" font-family="Arial">Email nurturing Q2</text>
+    <text x="14" y="332" fill="#666" font-size="11" font-family="Arial">Brief mission React</text>
+
+    <!-- Zone principale -->
+    <rect x="221" y="0" width="679" height="420" fill="white" rx="0 10 10 0"/>
+    <!-- Header projet ouvert -->
+    <rect x="221" y="0" width="679" height="52" fill="#F0F4FF" rx="0 10 0 0"/>
+    <text x="240" y="22" fill="#2A4290" font-size="13" font-weight="700" font-family="Arial">📗 Freeland FI / FE / FC</text>
+    <!-- Tabs projet -->
+    <text x="240" y="44" fill="#2A4290" font-size="11" font-family="Arial" font-weight="600" text-decoration="underline">Conversations</text>
+    <text x="340" y="44" fill="#888" font-size="11" font-family="Arial">Instructions</text>
+    <text x="420" y="44" fill="#888" font-size="11" font-family="Arial">Fichiers ← Skills ici</text>
+    <text x="520" y="44" fill="#888" font-size="11" font-family="Arial">Paramètres</text>
+    <!-- Zone chat -->
+    <rect x="240" y="70" width="640" height="280" fill="#FAFAFA" rx="8" stroke="#EEE" stroke-width="1"/>
+    <text x="450" y="175" fill="#CCC" font-size="13" font-family="Arial" text-anchor="middle">Zone de conversation</text>
+    <text x="450" y="195" fill="#CCC" font-size="12" font-family="Arial" text-anchor="middle">Le contexte du Projet est chargé automatiquement</text>
+    <!-- Input -->
+    <rect x="240" y="362" width="590" height="44" fill="white" rx="22" stroke="#DDD" stroke-width="1"/>
+    <text x="270" y="388" fill="#BBB" font-size="12" font-family="Arial">Votre message...</text>
+    <rect x="798" y="366" width="36" height="36" fill="#2A4290" rx="18"/>
+    <text x="816" y="388" fill="white" font-size="14" text-anchor="middle" font-family="Arial">↑</text>
+
+    <!-- ANNOTATIONS -->
+    <!-- Annotation 1 : Nouveau projet -->
+    <line x1="220" y1="236" x2="310" y2="310" stroke="#F68929" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <rect x="285" y="295" width="190" height="48" fill="#FFF5E6" stroke="#F68929" stroke-width="1" rx="6"/>
+    <text x="298" y="314" fill="#C06000" font-size="11" font-weight="700" font-family="Arial">① Créer un Projet</text>
+    <text x="298" y="330" fill="#C06000" font-size="10" font-family="Arial">Cliquer "+ Nouveau Projet"</text>
+    <text x="298" y="344" fill="#C06000" font-size="10" font-family="Arial">Nommer → Coller instructions</text>
+
+    <!-- Annotation 2 : Fichiers skills -->
+    <line x1="492" y1="44" x2="550" y2="130" stroke="#13B5EA" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <rect x="540" y="120" width="190" height="48" fill="#EBF4FB" stroke="#13B5EA" stroke-width="1" rx="6"/>
+    <text x="553" y="139" fill="#0E4D7A" font-size="11" font-weight="700" font-family="Arial">② Uploader les Skills</text>
+    <text x="553" y="155" fill="#0E4D7A" font-size="10" font-family="Arial">Onglet "Fichiers" → glisser</text>
+    <text x="553" y="169" fill="#0E4D7A" font-size="10" font-family="Arial">les fichiers .skill ici</text>
+
+    <!-- Annotation 3 : Instructions -->
+    <line x1="340" y1="44" x2="290" y2="130" stroke="#27AE60" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <rect x="222" y="120" width="190" height="48" fill="#EDFAF1" stroke="#27AE60" stroke-width="1" rx="6"/>
+    <text x="235" y="139" fill="#1A5E36" font-size="11" font-weight="700" font-family="Arial">③ Instructions Projet</text>
+    <text x="235" y="155" fill="#1A5E36" font-size="10" font-family="Arial">Onglet "Instructions" → coller</text>
+    <text x="235" y="169" fill="#1A5E36" font-size="10" font-family="Arial">votre contexte en texte libre</text>
+
+    <!-- Annotation 4 : Projet actif -->
+    <line x1="180" y1="131" x2="270" y2="200" stroke="#A0B4FF" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <rect x="260" y="190" width="185" height="36" fill="#F0F4FF" stroke="#7090EE" stroke-width="1" rx="6"/>
+    <text x="273" y="207" fill="#2A4290" font-size="10" font-weight="700" font-family="Arial">Projet actif (cliquer pour ouvrir)</text>
+    <text x="273" y="220" fill="#2A4290" font-size="10" font-family="Arial">Toutes les convos héritent du contexte</text>
+  </svg>
+
+  <h3>Créer un Projet — pas à pas</h3>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div class="stxt">Sur <strong>claude.ai</strong>, dans la barre gauche — cliquer <strong>"+ Nouveau Projet"</strong></div></div>
+    <div class="step"><div class="snum">2</div><div class="stxt">Nommer le Projet clairement : ex. <code>Sourcing Délégué FI</code>, <code>AO Houria</code>, <code>Abonnements ESN</code></div></div>
+    <div class="step"><div class="snum">3</div><div class="stxt">Onglet <strong>"Instructions"</strong> → écrire votre contexte en texte libre (voir template ci-dessous — 5 minutes max)</div></div>
+    <div class="step"><div class="snum">4</div><div class="stxt">Onglet <strong>"Fichiers"</strong> → glisser-déposer les fichiers <code>.skill</code> disponibles dans le dossier partagé Consultime</div></div>
+    <div class="step"><div class="snum">5</div><div class="stxt">Chaque nouvelle conversation démarrée <strong>depuis ce Projet</strong> hérite du contexte automatiquement</div></div>
+  </div>
+
+  <h3>Ce que vous écrivez dans "Instructions" — template à remplir</h3>
+  <p>Les instructions d'un Projet, c'est juste du texte. Vous décrivez qui vous êtes et ce que vous faites — Claude s'en souvient à chaque conversation. Copiez ce template et remplissez les crochets :</p>
+  <div class="cb" id="instructions-template"><pre><span class="cm"># Mon contexte</span>
+<span class="cv">Je suis [prénom], [rôle] chez Freelance-Informatique.fr / Consultime / Groupe Freeland.
+
+Mon périmètre principal : [décrire en 1-2 lignes ce que vous faites au quotidien]
+
+Ce que je te demande souvent : [liste de 3-5 tâches récurrentes]
+
+Règles à toujours respecter :
+- Ton : [professionnel / direct / pédagogique — choisir]
+- Pas d'emojis dans les emails
+- Toujours structurer les réponses avec des titres clairs
+- [Ajouter vos propres règles]
+
+Contexte FI à connaître :
+- FI = sourcing freelances IT | FE = ingénierie | FC = fonctionnel
+- Titulaires CANUT, DINUM, EDF, RTE, RATP
+- Réactivité 48h, aucun engagement volume
+- Pas de portage salarial (→ ITG, ABC)
+- [Ajouter ici vos références internes utiles : contacts, outils, acronymes]</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('instructions-template',this)">Copier ce template</button>
+
+  <h3>Exemple rempli — Instructions du Projet d'un commercial SD</h3>
+  <div class="output-box">
+    <div class="out-label">Exemple concret d'instructions de Projet</div>
+    <p><strong># Mon contexte</strong></p>
+    <p>Je suis Thomas, commercial sourcing délégué chez Freelance-Informatique.fr. Je travaille sur des profils IT (développeurs, data, infra) pour des clients finaux et des ESN.</p>
+    <p>Mon périmètre : prospection de nouveaux clients, qualification des besoins, présentation de profils, suivi des missions en cours.</p>
+    <p>Ce que je te demande souvent : messages LinkedIn de 1ère approche, préparation de RDV, relances après silence, structurer des briefs de mission depuis mes notes, réponses aux objections clients.</p>
+    <p>Règles : ton direct et humain, jamais de jargon, pas d'emojis, max 5-6 lignes pour les emails, toujours proposer 2 versions quand je demande un message.</p>
+    <p>FI = sourcing IT uniquement. Je ne fais pas d'abonnement plateforme (→ Olivier) ni d'AO (→ Houria).</p>
+  </div>
+
+  <h3>Vue du panneau Fichiers (Skills)</h3>
+  <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px;border:1px solid #E0E0E0;margin:14px 0">
+    <rect width="700" height="200" fill="#FAFAFA" rx="10"/>
+    <!-- Header -->
+    <rect x="0" y="0" width="700" height="44" fill="#F0F4FF" rx="10 10 0 0"/>
+    <text x="20" y="27" fill="#2A4290" font-size="13" font-weight="700" font-family="Arial">📗 Freeland FI / FE / FC — Fichiers du Projet</text>
+    <!-- Files -->
+    <rect x="16" y="58" width="200" height="48" fill="white" rx="8" stroke="#E0E8FF" stroke-width="1"/>
+    <text x="30" y="79" fill="#2A4290" font-size="11" font-weight="600" font-family="Arial">📄 ao-response.skill</text>
+    <text x="30" y="96" fill="#888" font-size="10" font-family="Arial">AO publics / mémoires</text>
+
+    <rect x="228" y="58" width="200" height="48" fill="white" rx="8" stroke="#E0E8FF" stroke-width="1"/>
+    <text x="242" y="79" fill="#2A4290" font-size="11" font-weight="600" font-family="Arial">📄 freeland-prospection.skill</text>
+    <text x="242" y="96" fill="#888" font-size="10" font-family="Arial">Prospection B2B / SD</text>
+
+    <rect x="440" y="58" width="200" height="48" fill="white" rx="8" stroke="#E0E8FF" stroke-width="1"/>
+    <text x="454" y="79" fill="#2A4290" font-size="11" font-weight="600" font-family="Arial">📄 freeland-email.skill</text>
+    <text x="454" y="96" fill="#888" font-size="10" font-family="Arial">Emails HTML / nurturing</text>
+
+    <rect x="16" y="118" width="200" height="48" fill="white" rx="8" stroke="#E0E8FF" stroke-width="1"/>
+    <text x="30" y="139" fill="#2A4290" font-size="11" font-weight="600" font-family="Arial">📄 freeland-prospection.skill</text>
+    <text x="30" y="156" fill="#888" font-size="10" font-family="Arial">Trames RDV / objections</text>
+
+    <rect x="228" y="118" width="200" height="48" fill="white" rx="8" stroke="#E0E8FF" stroke-width="1"/>
+    <text x="242" y="139" fill="#2A4290" font-size="11" font-weight="600" font-family="Arial">📄 ao-response.skill</text>
+    <text x="242" y="156" fill="#888" font-size="10" font-family="Arial">Grilles TJM / marges FI</text>
+
+    <!-- Upload zone -->
+    <rect x="440" y="118" width="200" height="48" fill="none" stroke="#C8D8FF" stroke-width="1" stroke-dasharray="4,3" rx="8"/>
+    <text x="490" y="140" fill="#AAA" font-size="11" font-family="Arial" text-anchor="middle">+ Ajouter un fichier</text>
+    <text x="490" y="156" fill="#CCC" font-size="10" font-family="Arial" text-anchor="middle">Glisser-déposer ici</text>
+
+    <!-- Annotation -->
+    <text x="440" y="185" fill="#F68929" font-size="10" font-weight="700" font-family="Arial">← Pour remplacer : supprimer l'ancien, puis uploader le nouveau</text>
+  </svg>
+
+  <div class="warn">⚠️ <strong>Important :</strong> Les conversations démarrées <em>hors d'un Projet</em> n'ont accès à aucun skill. Toujours vérifier que vous êtes dans le bon Projet avant de commencer une tâche importante.</div>
+</div>
+
+</div>
+<div class="sec" id="skills">
+  <div class="sec-title">🧠 Skills — La mémoire métier de Claude</div>
+  <div class="sec-lead">Un skill est un fichier texte que vous créez et gérez vous-même. Personne n'en est le gardien. Vous le créez, vous le mettez à jour, vous le partagez si vous voulez.</div>
+
+  <h3>Concrètement, c'est quoi ?</h3>
+  <p>Un skill est un fichier texte (n'importe quelle extension — <code>.skill</code>, <code>.txt</code>, <code>.md</code>) qui contient les règles, décisions et contexte d'un domaine précis. Vous l'uploadez dans un Projet. Claude le lit automatiquement à chaque conversation.</p>
+
+  <p><strong>Sans skill :</strong> "Rédige un mémoire AO sourcing IT" → réponse générique, aucune référence à CANUT, aucun argument FI.</p>
+  <p><strong>Avec skill ao-response :</strong> même demande → arguments FI réels, format correct, exemples DINUM/EDF intégrés.</p>
+
+  <h3>Deux types de skills — une distinction simple</h3>
+  <table class="std">
+    <tr><th>Type</th><th>Exemples</th><th>Qui le crée/gère</th></tr>
+    <tr><td><strong>Skills partagés</strong><br><small>Même info pour tout le monde</small></td><td>ao-response, freeland-prospection, freeland-email</td><td>N'importe qui dans l'équipe — une version commune dans le dossier partagé Consultime. Tout le monde peut proposer une modification.</td></tr>
+    <tr><td><strong>Skills perso</strong><br><small>Propres à votre façon de travailler</small></td><td>Mon style de relance, mes scripts d'appel, mes templates email perso</td><td>Vous. Vous le créez, le gardez dans votre Projet, le faites évoluer librement.</td></tr>
+  </table>
+
+  <h3>Créer un skill en 3 minutes — structure minimale</h3>
+  <p>Un skill n'est pas un document complexe. C'est juste ce que vous diriez à un nouveau collègue pour le briefer sur un sujet. Structure en 4 blocs :</p>
+  <div class="cb" id="skill-template"><pre><span class="cm"># [Titre du skill — ex: Prospection commerciale FI]</span>
+
+<span class="cm">## Ce que je vends / Ce que je fais</span>
+<span class="cv">[2-3 lignes sur le contexte métier]</span>
+
+<span class="cm">## Règles importantes</span>
+<span class="cv">- [Règle 1 — ex: ne jamais positionner FI contre Malt, dire complémentaire]
+- [Règle 2]
+- [Règle 3]</span>
+
+<span class="cm">## Ce qui marche bien (exemples validés)</span>
+<span class="cv">[Coller un message LinkedIn qui a bien marché, un argument qui convainc, etc.]</span>
+
+<span class="cm">## Ce qu'on ne fait PAS</span>
+<span class="cv">[Liste courte des erreurs à éviter]</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('skill-template',this)">Copier cette structure</button>
+
+  <h3>Laisser Claude créer le skill à votre place</h3>
+  <p>Vous avez eu une bonne conversation avec Claude — les réponses étaient exactement ce qu'il fallait. Plutôt que de tout réécrire, demandez à Claude de transformer cette conversation en skill :</p>
+  <div class="cb" id="skill-from-convo"><pre><span class="cv">On vient d'avoir une conversation sur [sujet].
+Tu as produit des réponses qui correspondaient exactement à ce que je veux.
+
+Transforme les règles, le contexte et les exemples de cette conversation
+en un skill réutilisable. Structure : titre / contexte / règles / exemples validés / interdits.
+Format texte brut, concis — max 1 page.
+
+Je vais copier ce skill dans un fichier et l'uploader dans mon Projet.</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('skill-from-convo',this)">Copier</button>
+
+  <h3>Mettre à jour un skill existant</h3>
+  <p>Un skill se met à jour comme un document texte : vous l'ouvrez, vous modifiez, vous supprimez l'ancienne version dans votre Projet, vous uploadez la nouvelle. Pour les skills partagés, vous proposez la modification dans le dossier commun — les autres membres adoptent si ça leur convient.</p>
+  <p>Si vous ne savez pas quoi mettre à jour : utilisez le <strong>prompt d'audit de skill</strong> dans la section Alimentation — Claude identifie lui-même ce qui manque.</p>
+
+  <h3>Règles pour un bon skill</h3>
+  <ul>
+    <li><strong>Décisions prises, pas théorie</strong> — ce qui est spécifique à votre façon de travailler ou à FI, pas ce que Google peut donner</li>
+    <li><strong>Court et dense</strong> — 1-2 pages max. Un skill de 10 pages ralentit Claude et noie l'essentiel</li>
+    <li><strong>Un seul domaine par skill</strong> — un skill prospection, un skill email, pas les deux mélangés</li>
+    <li><strong>Exemples concrets valent mieux que des règles abstraites</strong> — coller un vrai message qui a marché est plus efficace que "ton direct et humain"</li>
+    <li><strong>Mettre à jour quand quelque chose change</strong> — offre, tarif, argument, cible. Un skill obsolète = réponses incorrectes</li>
+  </ul>
+</div>
+
+<!-- ══════ 6. SÉLÉNA ══════ -->
+<div class="sec" id="selena">
+  <div class="fiche-hdr"><div class="avatar av-cyan">S</div><div><div class="fiche-name">Séléna Adjei</div><div class="fiche-role">PO Junior — Product & Nurturing</div></div></div>
+
+  <div class="info">ℹ️ Séléna travaille sur deux axes : le produit (backlog FI, briefs dev pour Claire et Fabien, user stories) et le nurturing (séquences emails freelances et clients, activation de la base). Claude lui fait gagner du temps sur les deux — à condition de lui donner le bon contexte à chaque fois.</div>
+
+  <h3>Ce que Claude peut faire — par axe de travail</h3>
+  <table class="std">
+    <tr><th>Axe</th><th>Cas d'usage concrets</th></tr>
+    <tr><td><strong>Nurturing freelances</strong></td><td>Email d'activation J+7 pour un inscrit sans offre postée · Séquence de réactivation profil dormant · Email de mise à jour CV (relance douce) · Newsletter mensuelle freelances · A/B test objet d'email sur un segment précis</td></tr>
+    <tr><td><strong>Nurturing clients B2B</strong></td><td>Email de relance client inactif (compte créé, aucune offre) · Séquence post-démo sans conversion · Message de réactivation après fin de mission · Alerte profil disponible pour un client récurrent</td></tr>
+    <tr><td><strong>User stories & backlog</strong></td><td>Transformer un besoin flou en user story avec critères d'acceptation · Décomposer une epic en stories livrables · Rédiger une Définition of Done · Estimer la complexité relative de deux features · Prioriser un backlog par valeur/effort avec justification</td></tr>
+    <tr><td><strong>Briefs techniques</strong></td><td>Brief clair pour Claire/Fabien depuis une spec fonctionnelle · Description de comportement attendu + cas limites · Reformuler un bug report en ticket exploitable · Rédiger une note d'architecture fonctionnelle</td></tr>
+    <tr><td><strong>Sprint & pilotage</strong></td><td>Synthèse sprint pour Jérémie (livré / pas livré / bloquants) · Compte-rendu de réunion produit structuré · Analyse d'impact d'une feature sur les KPIs plateforme · Benchmark FI vs Malt/Comet sur une fonctionnalité précise</td></tr>
+  </table>
+
+  <h3>Exemples concrets</h3>
+
+  <h4>Exemple 1 — Email nurturing freelance inactif (prompt directif)</h4>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Prompt envoyé</div>
+      <p>Tu es expert en nurturing B2B pour une plateforme de sourcing freelance IT. Contexte : Freelance-Informatique.fr, 230 000 freelances inscrits, 70% de profils dormants. Segment ciblé : freelance inscrit depuis plus de 6 mois, aucune candidature, profil à moins de 60% de complétion. Objectif de l'email : déclencher une mise à jour de profil, pas une candidature. Ton humain, direct, sans pression. Un seul CTA. Max 7 lignes corps. Produis aussi l'objet et une version courte pour mobile (3 lignes).</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Email produit</div>
+      <p><strong>Objet :</strong> Votre profil FI — 5 minutes pour multiplier vos chances</p>
+      <p>Bonjour [Prénom],<br><br>
+      Votre profil sur Freelance-Informatique.fr est bien en place — mais il manque quelques informations qui font la différence pour apparaître dans les résultats de nos sourceurs.<br><br>
+      Les freelances avec un profil complet apparaissent en priorité dans les résultats de nos sourceurs. En 5 minutes, vous pouvez ajouter vos disponibilités, votre TJM et vos dernières expériences.<br><br>
+      → Compléter mon profil maintenant</p>
+      <p><strong>Version mobile :</strong> Bonjour [Prénom], votre profil FI est incomplet. 5 minutes suffisent pour être visible auprès de nos sourceurs. → Compléter maintenant</p>
+    </div>
+  </div>
+
+  <h4>Exemple 2 — User story depuis un besoin flou</h4>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Besoin exprimé en réunion</div>
+      <p>"Les sourceurs veulent filtrer les freelances disponibles immédiatement sans ouvrir chaque profil un par un."</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ User story structurée + critères d'acceptation</div>
+      <p><strong>En tant que</strong> sourceur, <strong>je veux</strong> filtrer les profils freelances par disponibilité immédiate directement depuis les résultats de recherche, <strong>afin de</strong> ne contacter que les freelances réellement actifs sans parcourir chaque fiche individuellement.</p>
+      <p><strong>Critères d'acceptation :</strong><br>
+      ✓ Filtre "Disponible maintenant" présent dans la barre de recherche principale<br>
+      ✓ La disponibilité affichée est synchronisée avec la dernière mise à jour du freelance (J-0)<br>
+      ✓ Le filtre est désactivable en 1 clic sans réinitialiser les autres filtres actifs<br>
+      ✓ Le nombre de résultats se met à jour en temps réel lors de l'activation du filtre</p>
+      <p><strong>Cas limites :</strong><br>
+      — Aucun profil disponible dans la zone géographique → afficher "0 résultat" avec suggestion d'élargir le périmètre (pas d'écran blanc)<br>
+      — Freelance n'ayant pas mis à jour sa disponibilité depuis +30j → afficher un indicateur de fraîcheur ou l'exclure du filtre</p>
+    </div>
+  </div>
+
+  <h4>Exemple 3 — Brief technique pour Claire et Fabien</h4>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Besoin produit flou</div>
+      <p>"On voudrait afficher un badge 'Profil vérifié' sur les freelances dont le profil est complet et dont l'identité a été confirmée."</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Brief technique exploitable</div>
+      <p><strong>Contexte :</strong> Renforcer la confiance des sourceurs sur les fiches profil freelance en distinguant visuellement les profils fiables.</p>
+      <p><strong>Comportement attendu :</strong> Afficher le badge "✓ Profil vérifié" si et seulement si <code>completion_rate ≥ 80%</code> ET <code>identity_verified = true</code>.</p>
+      <p><strong>Cas limites à gérer :</strong><br>
+      — Identité vérifiée mais <code>completion_rate</code> < 80% → pas de badge<br>
+      — <code>completion_rate</code> ≥ 80% mais identité non vérifiée → pas de badge<br>
+      — Freelance qui repasse sous 80% après mise à jour → badge retiré automatiquement</p>
+      <p><strong>Ce qui ne change pas :</strong> le calcul de <code>completion_rate</code> existant reste inchangé. Pas de refacto.</p>
+      <p><strong>Critère de validation :</strong> Badge visible sur la fiche publique ET dans les résultats de recherche. Non affiché en mode brouillon ou profil archivé.</p>
+    </div>
+  </div>
+
+  <h4>Exemple 4 — Prioriser un backlog quand tout semble urgent</h4>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Ce que Séléna colle dans Claude</div>
+      <p>Voici 5 features en attente dans mon backlog FI. Aide-moi à les prioriser selon deux axes : valeur métier (impact sur l'activation des profils dormants ou la conversion client) et effort technique estimé (simple / moyen / complexe). Produis un tableau et une recommandation d'ordre de traitement.<br><br>
+      1. Filtre disponibilité dans la recherche<br>
+      2. Badge profil vérifié<br>
+      3. Duplication d'offre de mission<br>
+      4. Notification push freelance quand une nouvelle offre match son profil<br>
+      5. Dashboard KPI pour sourceurs (missions actives, TJM moyen, taux de pourvoi)</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Matrice de priorisation + recommandation</div>
+      <p>
+      <table style="width:100%;font-size:13px;border-collapse:collapse">
+      <tr style="background:#2A4290;color:#fff"><th style="padding:8px">Feature</th><th>Valeur métier</th><th>Effort</th><th>Priorité</th></tr>
+      <tr><td style="padding:7px">Notification push matching</td><td>⭐⭐⭐ Haute — réactive directement les dormants</td><td>Moyen</td><td>🟢 1</td></tr>
+      <tr style="background:#f9f9f9"><td style="padding:7px">Filtre disponibilité</td><td>⭐⭐⭐ Haute — gain de temps quotidien sourceurs</td><td>Simple</td><td>🟢 2</td></tr>
+      <tr><td style="padding:7px">Duplication offre mission</td><td>⭐⭐ Moyenne — réduit friction côté clients récurrents</td><td>Simple</td><td>🟡 3</td></tr>
+      <tr style="background:#f9f9f9"><td style="padding:7px">Badge profil vérifié</td><td>⭐⭐ Moyenne — signal confiance mais pas bloquant</td><td>Simple</td><td>🟡 4</td></tr>
+      <tr><td style="padding:7px">Dashboard KPI sourceurs</td><td>⭐ Faible à court terme — usage interne seulement</td><td>Complexe</td><td>🔴 5</td></tr>
+      </table>
+      </p>
+      <p><strong>Recommandation :</strong> Commencer par la notification push + le filtre disponibilité — fort impact sur le KPI central (profils actifs), effort contenu. Le dashboard KPI peut attendre le prochain cycle.</p>
+    </div>
+  </div>
+
+  <div class="info">💡 <strong>Rappel de gouvernance :</strong> Séléna définit les séquences nurturing et les critères de segmentation. Le CTA "prendre RDV commercial" dans les emails B2B pointe vers Olivier. Les briefs techniques validés par Séléna partent directement à Claire et Fabien.</div>
+
+  <div class="skill-dl-block">
+    <h4>📥 Skill de base à télécharger pour ton Projet</h4>
+    <p>Ce fichier contient les templates d'emails HTML, les règles de ton et les variables dynamiques pour toutes les communications FI/FE/FC. Télécharge-le, uploade-le dans ton Projet Claude — Claude connaîtra la charte email sans que tu aies à la réexpliquer.</p>
+    <div class="skill-dl-links">
+      <a class="skill-dl-link" href="freeland-email.skill" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        freeland-email.skill
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="houria">
+  <div class="fiche-hdr"><div class="avatar av-orange">H</div><div><div class="fiche-name">Houria</div><div class="fiche-role">Chargée AO & Business Dev</div></div></div>
+
+  <div class="info">ℹ️ Houria gère le cycle complet des appels d'offres publics et privés : qualification, rédaction des mémoires, préparation des soutenances, suivi post-dépôt. Claude intervient à chaque étape — mais deux règles absolues s'appliquent : ne jamais laisser Claude inventer des chiffres de référence (délais, taux, chiffres de missions), et toujours fournir le DCE complet pour obtenir une analyse fiable.</div>
+
+  <h3>Ce que Claude peut faire — par phase du cycle AO</h3>
+  <table class="std">
+    <tr><th>Phase</th><th>Livrables concrets</th></tr>
+    <tr><td><strong>Qualification</strong></td><td>Fiche GO/NO-GO structurée depuis un RC · Score d'adéquation 0-100 avec justification par critère · Identification des pièces manquantes ou rédhibitoires · Comparaison multi-lots (lequel prioriser) · Analyse des sous-critères de notation cachés dans le RC</td></tr>
+    <tr><td><strong>Rédaction mémoire</strong></td><td>Section technique par critère de notation (à partir de vos données réelles) · Argumentaire RSE/inclusion avec vos partenaires réels (AutiConsult, NQT) · Réponse aux questions acheteur · Reformulation et densification de sections existantes · Vérification de cohérence entre mémoire technique et BPU</td></tr>
+    <tr><td><strong>Soutenance</strong></td><td>Simulation jury exigeant — 6 à 10 questions dont les pièges probables · Réponse recommandée + piège à éviter pour chaque question · Script d'ouverture de soutenance · Identification des angles d'attaque selon le profil de l'acheteur</td></tr>
+    <tr><td><strong>Suivi & capitalisation</strong></td><td>Analyse structurée d'un retour de jury (pourquoi on a perdu) · Note de retour d'expérience par AO · Bilan mensuel pipeline AO · Extraction des arguments réutilisables pour les AO suivants</td></tr>
+  </table>
+
+  <div class="warn">⚠️ <strong>Règle critique :</strong> Claude ne connaît pas vos chiffres réels (délais effectifs, taux de pourvoi, nombre de missions par marché). Si vous lui demandez de rédiger un mémoire sans lui fournir vos données, il <strong>inventera des chiffres plausibles mais faux</strong>. Toujours lui donner vos vraies métriques avant de rédiger. Si vous ne les avez pas, demandez-les à Jérémie avant de démarrer.</div>
+
+  <h3>Exemples concrets</h3>
+
+  <h4>Exemple 1 — Fiche GO/NO-GO depuis un RC</h4>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Prompt envoyé</div>
+      <p>Tu es expert en qualification d'appels d'offres publics, spécialisé intermédiation et mise à disposition de freelances IT. Avant de qualifier, identifie les 3 informations décisives pour le GO/NO-GO dans ce RC. Puis produis la fiche de qualification avec la structure suivante : DÉCISION (GO / NO-GO / À APPROFONDIR) / SCORE D'ADÉQUATION /100 avec détail par critère / NOS POINTS FORTS (max 3, basés sur nos références réelles : CANUT, DINUM, EDF, RTE, RATP) / RISQUES identifiés / PROCHAINE ACTION concrète. Règle : jamais de NO-GO sans justification chiffrée et factuelle. [RC collé ici]</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Fiche de qualification produite</div>
+      <p><strong>DÉCISION : GO ✅ — Score 74/100</strong></p>
+      <p><strong>Critères de notation :</strong><br>
+      Valeur technique 50% → Fort : vivier qualifié, délais documentés, ATS propriétaire avec matching IA<br>
+      Prix 30% → Moyen : BPU dans la fourchette haute du marché — à justifier dans le mémoire financier<br>
+      RSE/inclusion 20% → À renforcer : les partenariats AutiConsult et NQT existent mais les KPIs chiffrés ne sont pas formalisés dans les documents disponibles</p>
+      <p><strong>Points forts :</strong> Titulaire CANUT (référence directe à valoriser), réactivité documentée sur nos marchés actifs, matching IA différenciant vs concurrents généralistes</p>
+      <p><strong>Risque principal :</strong> Critère RSE sous-alimenté — le jury peut pénaliser l'absence de KPIs d'inclusion chiffrés. Risque d'écart de 8 à 10 points sur 20.</p>
+      <p><strong>Prochaine action :</strong> Récupérer auprès de Jérémie les données RSE disponibles (nb de missions AutiConsult, profils RQTH placés, chiffres NQT) avant de démarrer la rédaction du mémoire.</p>
+    </div>
+  </div>
+
+  <h4>Exemple 2 — Section mémoire avec auto-critique (et données réelles)</h4>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Prompt correct — avec données réelles fournies</div>
+      <p>Tu es expert en rédaction de mémoires techniques pour les AO publics, spécialisé intermédiation freelance IT.<br><br>
+      Voici nos données réelles à utiliser (ne pas inventer d'autres chiffres) :<br>
+      — Vivier : [X] freelances IT actifs sur FI<br>
+      — Délai moyen shortlist : [Y] heures sur nos marchés actifs<br>
+      — Références : CANUT titulaire, DINUM, EDF, RTE, RATP<br>
+      — RSE : partenariat AutiConsult ([nb missions]), NQT ([nb profils])<br><br>
+      ÉTAPE 1 — Identifie les 3 mots-clés implicites du critère suivant et ce que le jury attend vraiment.<br>
+      ÉTAPE 2 — Rédige 300-400 mots. Commence par l'argument le plus fort. Utilise uniquement les chiffres fournis ci-dessus.<br>
+      ÉTAPE 3 — Identifie 1 point à renforcer et livre la version finale améliorée.<br><br>
+      Critère : "Capacité à sourcer des profils rares dans des délais contraints."</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Ce que Claude produit — structure de la réponse</div>
+      <p><strong>Étape 1 — Mots-clés implicites :</strong> "profils rares" = le jury veut des preuves que vous ne vous limitez pas aux profils courants. "Délais contraints" = il veut un engagement mesurable, pas une promesse vague. "Capacité" = il veut des exemples passés, pas des déclarations d'intention.</p>
+      <p><strong>Étape 2 — Section rédigée :</strong> Claude rédige avec les chiffres que vous avez fournis — aucun chiffre inventé. Si une donnée manque, il signale le manque avec [À COMPLÉTER : ...] plutôt que d'inventer.</p>
+      <p><strong>Étape 3 — Auto-critique :</strong> "Point à renforcer : la section ne cite pas encore de délai spécifique pour les profils rares vs les profils courants — à ajouter si vous disposez de cette donnée."</p>
+    </div>
+  </div>
+
+  <h4>Exemple 3 — Simulation jury soutenance</h4>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Prompt envoyé</div>
+      <p>Joue le rôle du jury le plus exigeant pour un AO DINUM sourcing freelances IT. Notre offre est positionnée sur la réactivité et la qualité du vivier. Génère 6 questions (3 attendues + 3 pièges difficiles), la réponse recommandée pour chacune, et le piège à éviter. Pour les réponses qui nécessitent des chiffres, utilise des placeholders [DONNÉE RÉELLE À COMPLÉTER] plutôt que d'inventer.</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Extrait de la simulation</div>
+      <p><strong>Q4 — Piège difficile :</strong> "Vous garantissez 48h — mais que se passe-t-il si vous ne trouvez personne ? Quelle est votre pénalité contractuelle ?"</p>
+      <p><strong>Réponse recommandée :</strong> "Nous ne garantissons pas un profil en 48h pour tous les postes — nous nous engageons sur une première shortlist qualifiée dans ce délai. Pour les profils rares ou très spécialisés, nous communiquons un délai réaliste dès la qualification du besoin. Sur nos marchés publics actifs, notre taux de pourvoi à J+5 est de [DONNÉE RÉELLE À COMPLÉTER — récupérer dans le BO FI]."</p>
+      <p><strong>Piège à éviter :</strong> S'engager sur un délai universel sans nuance — le jury cherche à tester la robustesse de votre process sur les cas difficiles, pas à invalider l'offre globale. Une réponse honnête sur les limites inspire plus confiance qu'une promesse absolue.</p>
+    </div>
+  </div>
+
+  <div class="warn">⚠️ <strong>Checklist avant tout dépôt :</strong> DCE complet fourni à Claude · Chiffres réels vérifiés (pas de placeholders non remplacés) · Dates et seuils marchés publics vérifiés (≤90k€ HT procédure adaptée / >90k€ procédure formalisée) · Relecture Jérémie avant envoi.</div>
+
+  <div class="skill-dl-block">
+    <h4>📥 Skill de base à télécharger pour ton Projet</h4>
+    <p>Ce fichier contient le cycle AO complet : qualification GO/NO-GO, structure des mémoires techniques et financiers, argumentaires FI (CANUT, DINUM, EDF, RTE, RATP), et règles de rédaction. C'est la base — tu l'enrichis au fil de tes AO avec tes propres références et chiffres réels.</p>
+    <div class="skill-dl-links">
+      <a class="skill-dl-link" href="ao-response.skill" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        ao-response.skill
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="olivier">
+  <div class="fiche-hdr"><div class="avatar av-purple">O</div><div><div class="fiche-name">Olivier</div><div class="fiche-role">Commercial — Abonnements plateforme FI</div></div></div>
+
+  <div class="info">ℹ️ Olivier vend des abonnements plateforme FI à des ESN. Il cherche de nouveaux testeurs, les active pendant la période test, et les convertit en abonnés. Depuis 3 ans sur ce poste — ce guide lui donne les outils pour aller plus vite et mieux préparer ses RDV.</div>
+
+  <h3>Le marché réel — ce que les ESN utilisent et pourquoi</h3>
+  <p>Une ESN de 15-50 personnes a généralement <strong>une stack standard</strong> : un ERP pour piloter son activité + une ou plusieurs sources de profils freelances. Comprendre cette stack, c'est comprendre pourquoi elle ne sent pas le besoin de FI.</p>
+
+  <table class="std">
+    <tr><th>Outil</th><th>Rôle dans la stack ESN</th><th>Ce qu'il fait</th><th>Intégrations clés</th></tr>
+    <tr>
+      <td><strong>BoondManager</strong><br><small>ERP dominant, 1800+ ESN</small></td>
+      <td>Colonne vertébrale de l'ESN</td>
+      <td>CRM + ATS + gestion projets + CRA + facturation + RH. Tout en un, 59-89€/manager/mois.</td>
+      <td>Intégré nativement avec Jean-Michel.io, connecteurs API ouverts</td>
+    </tr>
+    <tr>
+      <td><strong>Jean-Michel.io</strong><br><small>CVthèque dédiée ESN</small></td>
+      <td>Source de profils freelances</td>
+      <td>184k freelances scrapés (50+ sources), bourse intercontrats entre 2310 ESN. Export direct dans BoondManager en 1 clic. Tarif non public mais pas gratuit.</td>
+      <td><strong>Intégration native BoondManager</strong> — c'est l'argument principal contre FI</td>
+    </tr>
+    <tr>
+      <td><strong>Turnover-IT</strong><br><small>(Free-Work group)</small></td>
+      <td>CVthèque + jobboard</td>
+      <td>130k profils actifs (freelances ET salariés IT), jobboard Free-Work 300k users, place de marché inter-ESN, abonnement prix fixe.</td>
+      <td>Pas d'intégration BoondManager native connue</td>
+    </tr>
+    <tr>
+      <td><strong>HiTechPros</strong><br><small>Bourse B2B entre ESN</small></td>
+      <td>Réseau inter-ESN</td>
+      <td>75% des ESN françaises membres, 27,5M€ CA. Bourse intercontrats + missions clients finaux. Abonnement payant. Communauté de 2800 ESN + 4500 freelances.</td>
+      <td>Communauté fermée, orienté réseau ESN-ESN plus que CVthèque freelances</td>
+    </tr>
+  </table>
+
+  <div class="warn">⚠️ <strong>Le scénario concurrent le plus difficile :</strong> Une ESN qui utilise BoondManager + Jean-Michel.io a déjà un workflow complet — CVthèque de 184k profils exportable en 1 clic dans son ERP. Elle n'a pas de douleur évidente. L'argument "ATS intégré" de FI tombe à plat si elle gère déjà son ATS dans Boond. Olivier doit creuser autre chose avec ces profils.</div>
+
+  <h3>Ce que FI apporte que les autres n'ont pas — les vrais arguments</h3>
+  <table class="std">
+    <tr><th>Situation ESN</th><th>L'argument FI pertinent</th></tr>
+    <tr><td>ESN sur BoondManager + Jean-Michel.io</td><td>Jean-Michel scrape des profils non-inscrits volontairement — qualité inégale, TJM parfois faux, freelances contactables mais pas actifs. FI = profils qui candidatent activement, mise à jour récente vérifiée. Qualité vs volume. + portage en 1 clic dans le workflow de mission (pas seulement dans le sourcing).</td></tr>
+    <tr><td>ESN sans ERP structuré (encore sur Excel/email)</td><td>FI = ATS intégré + sourcing + portage dans un seul outil. Le workflow complet sans avoir à assembler plusieurs outils.</td></tr>
+    <tr><td>ESN qui perd des profils rares sur Turnover-IT</td><td>Turnover-IT couvre freelances ET salariés — le vivier freelance pur est dilué. FI = 100% freelances IT, matching actif, candidatures entrantes (pas juste une CVthèque à parcourir).</td></tr>
+    <tr><td>ESN avec beaucoup d'intercontrats à placer</td><td>HiTechPros est très fort sur le réseau inter-ESN mais peu sur les profils freelances externes. FI apporte le flux de 230k freelances inscrits qui candidatent sur les offres — pas juste d'autres ESN qui placent leurs propres profils.</td></tr>
+  </table>
+
+  <h3>Prompts — préparer ses RDV et argumentaires</h3>
+  <div class="pgrid">
+    <div class="pcard">
+      <div class="phead purple">Préparer un RDV selon la stack de l'ESN</div>
+      <div class="pbody">"Je rencontre demain [PRÉNOM], DG d'une ESN de [TAILLE] qui utilise [OUTILS : BoondManager + Jean-Michel.io / Turnover-IT / HiTechPros / autre]. Prépare-moi : 3 questions pour comprendre ce qui leur manque dans leur workflow actuel, les 2 objections les plus probables avec les réponses, et l'argument FI le plus percutant pour cette configuration d'outils."</div>
+    </div>
+    <div class="pcard">
+      <div class="phead purple">Répondre à "Jean-Michel.io + BoondManager suffit"</div>
+      <div class="pbody">"Un DG d'ESN me dit qu'il a déjà Jean-Michel.io intégré dans BoondManager et que ça couvre ses besoins de sourcing. Donne-moi 3 angles de réponse précis et honnêtes pour montrer ce que FI apporte en plus — pas de généralités, des arguments concrets sur la qualité des profils et le workflow mission."</div>
+    </div>
+    <div class="pcard">
+      <div class="phead purple">1ère approche LinkedIn ciblée</div>
+      <div class="pbody">"Message LinkedIn pour [PRÉNOM], DG d'une ESN de [TAILLE] spécialisée [DOMAINE]. Ils sourcent via [OUTIL CONNU]. Objectif : test de la plateforme FI. Ton direct, humain, max 5 lignes. Puis une 2ème version qui part d'une douleur sourcing concrète liée à leur outil actuel."</div>
+    </div>
+    <div class="pcard">
+      <div class="phead purple">Séquence 3 messages pour un prospect froid</div>
+      <div class="pbody">"Crée une séquence de 3 messages LinkedIn espacés de 5 jours pour [PROFIL ESN]. Message 1 : accroche sur leur douleur sourcing. Message 2 : preuve de valeur FI sans relance directe. Message 3 : question ouverte pour débloquer. Objectif : test de la plateforme."</div>
+    </div>
+  </div>
+
+  <h3>Prompts — activer et convertir les testeurs</h3>
+  <div class="pgrid">
+    <div class="pcard">
+      <div class="phead purple">Plan d'activation semaine 1 (pas de feature, des actions)</div>
+      <div class="pbody">"Un compte ESN de [TAILLE] vient d'accéder à FI en test. Rien n'a encore été fait. J'ai 7 jours pour leur faire vivre une vraie expérience. Propose un plan d'action jour par jour — uniquement des choses que MOI je peux faire pour les aider à trouver de la valeur rapidement. Pas de fonctionnalités produit."</div>
+    </div>
+    <div class="pcard">
+      <div class="phead purple">Diagnostiquer un testeur qui ne convertit pas</div>
+      <div class="pbody">"Une ESN de [TAILLE] a testé FI [DURÉE]. [N] offres, [N] missions signées. Ne renouvelle pas. Ils disent : [RAISON]. Aide-moi à distinguer la vraie raison de la raison de façade. Donne-moi 5 questions à poser lors d'un appel retour d'expérience pour comprendre sans être défensif."</div>
+    </div>
+    <div class="pcard">
+      <div class="phead purple">Email "shortlist non sollicitée" pour forcer le moment aha</div>
+      <div class="pbody">"Un testeur ESN spécialisé [DOMAINE] n'a pas encore déposé d'offre. Je veux leur envoyer une shortlist de 3 profils sur leur secteur sans qu'ils aient rien demandé. Rédige un email court et percutant — 4 lignes max, ton direct. Objectif : qu'ils réalisent que FI trouve des profils qu'ils ne trouvent pas ailleurs."</div>
+    </div>
+    <div class="pcard">
+      <div class="phead purple">Débloquer un deal qui traîne</div>
+      <div class="pbody">"[PRÉNOM], DG ESN [TAILLE], démo FI il y a [DURÉE]. Intéressé mais ne signe pas — [DERNIÈRE INFO]. ÉTAPE 1 : identifie les 3 freins probables pour ce profil d'ESN. ÉTAPE 2 : message court qui débloque sans forcer, max 5 lignes. ÉTAPE 3 : angle alternatif si le premier échoue."</div>
+    </div>
+  </div>
+
+  <h3>Exemple complet — RDV avec une ESN sur BoondManager + Jean-Michel.io</h3>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Ce qu'Olivier colle dans Claude</div>
+      <p>RDV demain avec Marc, DG ESN 22 personnes spécialisée infra/cloud Lyon. Ils ont BoondManager pour tout gérer et utilisent Jean-Michel.io pour sourcer leurs freelances — apparemment satisfaits. Je veux qu'ils testent FI. Prépare-moi : comment entrer dans la conversation, les questions à poser, les objections probables avec réponses, et le message de suivi J+1.</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Ce que Claude produit</div>
+      <p><strong>Angle d'entrée :</strong> "Marc, vous sourcez via Jean-Michel depuis un moment — ça couvre bien le volume. Ma question : sur les profils infra/cloud seniors ou les urgences sous 48h, le taux de réussite est comment chez vous ?"</p>
+      <p><strong>3 questions pour trouver la fissure :</strong><br>
+      1. "Quand vous sortez un profil de Jean-Michel et que vous le présentez à votre client, quel est votre taux de validation au premier essai ?"<br>
+      2. "Sur les profils que vous ne trouvez pas rapidement — vous faites quoi ?"<br>
+      3. "La partie contractualisation après le sourcing, vous la gérez comment — en direct avec le freelance ou via un intermédiaire ?"</p>
+      <p><strong>Objection : "Jean-Michel + Boond nous suffit"</strong><br>
+      → "C'est un bon workflow. La différence avec FI : Jean-Michel scrape des profils sur LinkedIn et d'autres sources — les freelances ne sont pas toujours actifs ni à jour. Chez nous, les profils candidatent activement sur les offres — vous voyez uniquement ceux qui ont répondu à votre besoin, avec un CV à jour. Sur les profils rares ou urgents en infra/cloud, c'est là que ça se joue. Et le portage en 1 clic depuis l'ATS, ça vous intéresserait pour les missions où votre client veut un cadre contractuel simplifié ?"</p>
+      <p><strong>Email J+1 :</strong> "Bonjour Marc, merci pour l'échange. Je vous ouvre un accès test ce soir — j'ai présélectionné 3 profils cloud senior sur Lyon/Rhône-Alpes pour que vous puissiez comparer directement avec ce que Jean-Michel vous donne sur ces profils. Un point vendredi ?"</p>
+    </div>
+  </div>
+
+  <h4>Exemple 2 — Activer un testeur qui n'a encore rien fait (J+3)</h4>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Ce qu'Olivier colle dans Claude</div>
+      <p>Une ESN de 18 personnes spécialisée développement web a eu accès à FI il y a 3 jours. Aucune offre déposée, aucune recherche effectuée. Je veux leur envoyer un email court pour les activer sans avoir l'air de relancer. Rédige un email qui leur montre de la valeur immédiatement — sans les pousser à signer quoi que ce soit. Max 6 lignes.</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Email d'activation produit</div>
+      <p><strong>Objet :</strong> 3 profils dev web disponibles sur votre secteur — sans rien faire de votre côté</p>
+      <p>Bonjour [Prénom],<br><br>
+      Pour vous montrer concrètement ce que FI trouve sur votre secteur, j'ai fait une recherche sur les profils développeurs web disponibles en Île-de-France cette semaine — voici 3 profils que je vous soumets directement, sans que vous ayez à poser votre besoin.<br><br>
+      [Profil 1 — titre, TJM, dispo]<br>
+      [Profil 2 — titre, TJM, dispo]<br>
+      [Profil 3 — titre, TJM, dispo]<br><br>
+      Si l'un d'eux correspond à un besoin en cours ou à venir, je peux prendre 15 minutes pour en parler. Sinon, prenez le temps d'explorer la plateforme à votre rythme.</p>
+      <p><em>→ L'objectif de cet email : forcer le moment "aha" sans demander quoi que ce soit. Si un des profils correspond, la conversation s'ouvre naturellement.</em></p>
+    </div>
+  </div>
+
+  <div class="skill-dl-block">
+    <h4>📥 Skill de base à télécharger pour ton Projet</h4>
+    <p>Ce fichier contient les cibles validées (DSI, acheteurs IT, responsables sourcing), les trames de messages par profil, les objections fréquentes et les réponses recommandées, et les métriques de référence pour argumenter le ROI. Télécharge-le comme base — tu l'enrichis avec tes propres arguments au fil de tes RDV.</p>
+    <div class="skill-dl-links">
+      <a class="skill-dl-link" href="freeland-prospection.skill" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        freeland-prospection.skill
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="sd">
+  <div class="fiche-hdr"><div class="avatar av-teal">SD</div><div><div class="fiche-name">Commerciaux Sourcing Délégué</div><div class="fiche-role">4 commerciaux — Intermédiation FI / FE / FC</div></div></div>
+
+  <div class="info">ℹ️ Le SD reçoit un besoin client, trouve le freelance, présente le profil, négocie, monte le dossier, suit la mission. C'est un métier de chasseur-qualificateur avec une contrainte forte : réactivité 24-48h. Claude intervient à chaque étape — et surtout sur les parties qui prennent du temps sans valeur ajoutée.</div>
+
+  <h3>Les vrais cas d'usage — par moment dans le cycle</h3>
+
+  <h4>① Le brief arrive — qualifier le besoin en 5 minutes</h4>
+  <p>Le brief client est souvent flou, incomplet, ou dicté en 3 phrases. Claude transforme ça en fiche de mission exploitable pour le sourcing et pour la présentation freelance.</p>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Notes brutes collées dans Claude</div>
+      <p>"Client banque parisienne. Besoin chef de projet data / BI. Urgence. Ils ont Tableau, Power BI, un peu de Snowflake. Mission longue durée. Présentiel 3j/semaine minimum. Budget pas encore validé côté achat mais le DSI veut démarrer vite. Contact : Éric, directeur transformation data."</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Brief structuré + questions à poser à Éric</div>
+      <p><strong>Intitulé :</strong> Chef de Projet Data / BI — Secteur Bancaire</p>
+      <p><strong>Environnement technique :</strong> Tableau, Power BI, Snowflake (niveau à qualifier)</p>
+      <p><strong>Séniorité cible :</strong> Senior (>7 ans) — mission longue durée, interlocuteur DSI, secteur régulé</p>
+      <p><strong>Modalités :</strong> Présentiel 3j/semaine Paris minimum · Durée : longue, à confirmer · Démarrage : ASAP</p>
+      <p><strong>TJM :</strong> Non communiqué — <em>à qualifier absolument avant sourcing</em></p>
+      <p><strong>4 questions à poser à Éric avant de sourcer :</strong><br>
+      1. TJM max validé ou fourchette indicative — sans ça on sourçe dans le vide<br>
+      2. Le rôle est MOA, MOE ou les deux ? Livraison de dashboards ou pilotage de projets data end-to-end ?<br>
+      3. Durée envisagée — 3 mois, 6 mois, open-ended ? Le contrat-cadre est déjà en place avec Consultime/FI ?<br>
+      4. Quel est le frein actuel — pas de profil trouvé, ou profil trouvé mais pas validé en interne ?</p>
+    </div>
+  </div>
+
+  <h4>② Le sourcing est fait — rédiger la présentation candidature</h4>
+  <p>Un freelance correspondant est trouvé. Il faut présenter son profil au client de façon percutante — pas juste transmettre le CV. Claude rédige le pitch profil adapté au contexte client.</p>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Ce qu'on colle dans Claude</div>
+      <p>Voici le CV de Thomas, 9 ans d'expérience, CDP data senior. A fait de la BI/reporting chez BNP et Société Générale, maîtrise Tableau, Power BI, un projet Snowflake. TJM 750€/j, disponible J+14, télétravail partiel ok. Le client est une banque parisienne qui cherche quelqu'un pour piloter la refonte de leurs dashboards de performance commerciale. Rédige un email de présentation candidature percutant, max 8 lignes, qui met en avant les 3 points les plus pertinents pour ce client précis.</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Email de présentation</div>
+      <p>"Bonjour Éric, suite à notre échange, je vous soumets Thomas — CDP data senior avec 9 ans d'expérience dont 6 en environnement bancaire (BNP, Société Générale).<br><br>
+      Ce qui est pertinent pour votre projet : maîtrise Tableau + Power BI en production, expérience spécifique sur des dashboards de performance commerciale en banque de détail, et une mission Snowflake en cours de finalisation. Il connaît les enjeux de gouvernance data et de conformité propres au secteur.<br><br>
+      Disponible sous 14 jours, TJM 750€/j, présentiel 3j/semaine sur Paris sans problème.<br><br>
+      Je peux organiser un point d'échange cette semaine si vous souhaitez aller vite."</p>
+    </div>
+  </div>
+
+  <h4>③ Le client compare avec une ESN — défendre la valeur FI</h4>
+  <p>Scénario fréquent : le client a un prestataire ESN en face. L'ESN propose un profil moins cher ou avec une garantie de remplacement. Claude aide à construire la réponse adaptée au contexte précis.</p>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Prompt envoyé</div>
+      <p>Mon client DSI me dit qu'une ESN lui propose un CDP data à 690€/j avec garantie de remplacement sous 15j. Moi j'ai Thomas à 750€/j sans garantie contractuelle de remplacement. Comment je réponds sans baisser le prix et sans promettre ce que FI ne fait pas ?</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Réponse construite</div>
+      <p><strong>Angle 1 — L'ESN facture comme une ESN, pas comme un freelance :</strong> "La différence de 60€/j correspond à la marge de l'ESN sur son consultant salarié. Avec Thomas, vous contractualisez directement avec lui, sans couche intermédiaire. Sa motivation est directement liée à votre satisfaction — pas à celle de son manager ESN."</p>
+      <p><strong>Angle 2 — La garantie de remplacement cache un risque :</strong> "Une garantie de remplacement, ça veut dire que l'ESN anticipe l'échec possible. Avec un freelance senior sélectionné sur votre besoin précis, le risque de non-adéquation est plus faible dès le départ. Thomas a 6 ans de banque — c'est une validation métier que l'ESN ne peut pas garantir."</p>
+      <p><strong>Angle 3 — Proposer un démarrage sur 1 mois :</strong> "Si le doute porte sur l'adéquation, on peut cadrer un premier mois d'évaluation. Si Thomas ne convient pas, on le relève et on vous en propose un autre dans les 48h. C'est la flexibilité du freelance — sans l'inertie de l'ESN."</p>
+    </div>
+  </div>
+
+  <h4>④ La négociation TJM coince — le freelance veut 50€/j de plus</h4>
+  <p>Le freelance est le bon profil mais son TJM dépasse le budget client. Claude aide à construire la stratégie de négociation — côté freelance ET côté client.</p>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Prompt envoyé</div>
+      <p>Thomas veut 750€/j, le client a un budget validé à 700€/j max. Mission 6 mois. Thomas est le meilleur profil disponible sur ce besoin. Comment je gère ça — je négocie côté freelance, côté client, ou les deux ? Donne-moi une stratégie concrète et les arguments pour chaque côté.</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Stratégie de négociation</div>
+      <p><strong>Ordre des opérations :</strong> Toujours tester le client avant le freelance — si le client peut monter, le problème est réglé sans toucher au freelance.</p>
+      <p><strong>Côté client — tester la flexibilité :</strong> "Éric, Thomas est le profil le plus aligné sur votre besoin — 6 ans en banque, la stack exacte, disponible sous 15j. Son TJM est à 750€/j. Sur 6 mois et avec son profil, la différence est de 3 000€ au total. Est-ce que ça bloque vraiment côté achat ou il y a une marge de manœuvre ?"</p>
+      <p><strong>Côté client — si ça bloque vraiment :</strong> Proposer de commencer à 700 avec une clause de révision à 750 après validation du 1er mois. Ou absorber 25€/j côté FI sur la commission si la marge le permet.</p>
+      <p><strong>Côté freelance — si le client ne bouge pas :</strong> "Thomas, la mission est 6 mois dans une banque parisienne, environnement top, potentiel de renouvellement. Le client est à 700 ferme. Sur 6 mois, c'est 3 000€ d'écart. Est-ce que vous êtes prêt à aligner pour démarrer, avec la possibilité de revoir à 6 mois ?"</p>
+      <p><strong>Si rien ne bouge :</strong> qualifier immédiatement un profil B à 700 — ne pas rester bloqué sur une seule option.</p>
+    </div>
+  </div>
+
+  <h4>⑤ Prospecter — trouver de nouveaux clients pour son portefeuille</h4>
+  <p>Les SD ont aussi un rôle de développement commercial — identifier de nouvelles cibles, prendre contact, ouvrir des comptes.</p>
+
+  <div class="pgrid">
+    <div class="pcard">
+      <div class="phead teal">1ère approche LinkedIn — DSI/CTO cible</div>
+      <div class="pbody">"Sourceur IT chez Freelance-Informatique.fr, périmètre sourcing délégué. Message LinkedIn pour [PRÉNOM], DSI d'une ETI de [TAILLE] dans [SECTEUR]. Objectif : échange de 20 min sur leurs besoins en freelances IT. Ton direct, 1 élément de personnalisation basé sur [SIGNAL : recrutement en cours / projet annoncé / actualité], sans pitch produit. Max 4 lignes."</div>
+    </div>
+    <div class="pcard">
+      <div class="phead teal">Approche acheteur public — argument CANUT</div>
+      <div class="pbody">"Message LinkedIn pour [PRÉNOM], responsable achats IT dans [ORGANISME PUBLIC]. FI est titulaire du marché CANUT. Rédige un message court qui explique ce que ça change pour eux en pratique — adhésion immédiate, 0 AO supplémentaire, sourcing activé en 48h. Max 4 lignes."</div>
+    </div>
+    <div class="pcard">
+      <div class="phead teal">Séquence relance — prospect silencieux</div>
+      <div class="pbody">"[PRÉNOM] est DSI d'une ETI, a eu un échange il y a [DURÉE] mais ne répond plus. Je sais qu'ils ont des projets data en cours. Rédige 3 messages de relance espacés de 5 jours — chacun avec un angle différent (valeur, preuve sociale, question ouverte). Pas de demande de RDV avant le message 3."</div>
+    </div>
+    <div class="pcard">
+      <div class="phead teal">Identifier les signaux d'achat sur un compte</div>
+      <div class="pbody">"Entreprise : [NOM]. Secteur : [SECTEUR]. Taille : [TAILLE]. Je cherche à savoir s'ils ont des projets IT en cours qui pourraient générer un besoin freelance dans les 3 mois. Aide-moi à identifier les 5 signaux à surveiller sur LinkedIn / leur site / la presse pour repérer une ouverture commerciale."</div>
+    </div>
+  </div>
+
+  <h3>Prompts pour les cas difficiles</h3>
+  <div class="pgrid">
+    <div class="pcard">
+      <div class="phead teal">Reformater un dossier de compétences en urgence</div>
+      <div class="pbody">"Voici le CV brut de [PRÉNOM], [PROFIL]. J'ai une présentation client dans 2h. Reformate ce CV en dossier de compétences synthétique : titre de poste clair, 3 points forts, compétences clés par catégorie, expériences pertinentes en 2 lignes chacune. Adapte au contexte : client = [SECTEUR], besoin = [BESOIN]."</div>
+    </div>
+    <div class="pcard">
+      <div class="phead teal">Justifier un TJM élevé au client</div>
+      <div class="pbody">"Mon client trouve que [TJM]€/j est trop cher pour [PROFIL]. Aide-moi à construire une justification factuelle en 3 arguments : benchmark marché pour ce profil/niveau/secteur, valeur ajoutée spécifique du freelance proposé, coût comparatif vs recrutement CDI ou ESN."</div>
+    </div>
+    <div class="pcard">
+      <div class="phead teal">Résumé post-RDV à envoyer au client</div>
+      <div class="pbody">"J'ai eu un RDV de découverte avec [PRÉNOM], [FONCTION] chez [SOCIÉTÉ]. Voici mes notes : [NOTES BRUTES]. Rédige un email de compte-rendu professionnel — contexte, besoins identifiés, prochaines étapes convenues, 1 action attendue de leur côté. Ton direct, max 10 lignes."</div>
+    </div>
+    <div class="pcard">
+      <div class="phead teal">Comparatif 2 profils pour aider le client à décider</div>
+      <div class="pbody">"J'ai deux profils à présenter pour le même besoin : [PROFIL A] et [PROFIL B]. Crée un tableau comparatif sur les critères qui comptent pour ce client : [CRITÈRES]. Puis rédige une recommandation en 3 lignes qui m'aide à guider leur choix sans prendre la décision à leur place."</div>
+    </div>
+  </div>
+
+  <div class="skill-dl-block">
+    <h4>📥 Skills de base à télécharger pour votre Projet</h4>
+    <p>Ces deux fichiers couvrent l'essentiel de votre quotidien. <strong>freeland-prospection</strong> contient les cibles validées, les trames de messages, les objections et les scripts d'appel. <strong>freeland-email</strong> contient les templates et règles pour les emails aux clients et aux freelances. Téléchargez-les, uploadez-les dans votre Projet — et enrichissez-les avec vos propres exemples qui marchent.</p>
+    <div class="skill-dl-links">
+      <a class="skill-dl-link" href="freeland-prospection.skill" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        freeland-prospection.skill
+      </a>
+      <a class="skill-dl-link" href="freeland-email.skill" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        freeland-email.skill
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="gestion">
+  <div class="fiche-hdr"><div class="avatar" style="background:#6C6C9A">G</div><div><div class="fiche-name">Gestion & Facturation</div><div class="fiche-role">Usage transverse — Orion · Documents · Relances · Évolution outils</div></div></div>
+
+  <div class="info">ℹ️ Cette fiche est différente des autres : <strong>personne ici ne maîtrise Orion à votre place</strong>. Claude non plus. Mais il peut devenir très utile dès que vous lui expliquez comment ça marche. Plus vous lui décrivez votre réalité, plus il produit quelque chose d'utilisable.</div>
+
+  <h3>Ce que Claude peut faire pour vous — maintenant, sans skill</h3>
+  <table class="std">
+    <tr><th>Tâche</th><th>Ce que vous lui donnez</th><th>Ce qu'il produit</th></tr>
+    <tr><td><strong>DC4 (sous-traitance)</strong></td><td>Nom freelance, société, montant, donneur d'ordre, objet de la mission</td><td>DC4 structuré prêt à relire et signer</td></tr>
+    <tr><td><strong>Relance client impayé</strong></td><td>Nom client, montant, date facture, nombre de relances déjà faites</td><td>Email de relance calibré selon le niveau (douce / ferme / mise en demeure)</td></tr>
+    <tr><td><strong>Fiche information freelance</strong></td><td>Données brutes du freelance (nom, SIRET, coordonnées, statut)</td><td>Fiche structurée pour archivage ou envoi client</td></tr>
+    <tr><td><strong>Remontées Orion → specs devs</strong></td><td>Votre doc de remontées tel quel (même brouillon, même tableau)</td><td>Spécifications lisibles structurées en user stories pour Claire et Fabien</td></tr>
+    <tr><td><strong>Réponse à un email admin compliqué</strong></td><td>L'email reçu + ce que vous voulez dire</td><td>Réponse professionnelle claire et directe</td></tr>
+    <tr><td><strong>Procédure interne</strong></td><td>Description orale de ce que vous faites étape par étape</td><td>Guide pas à pas rédigé, relu, partageable</td></tr>
+  </table>
+
+  <h3>Exemples concrets</h3>
+
+  <h4>Exemple 1 — Générer un DC4 depuis des données brutes</h4>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Ce que vous collez dans Claude</div>
+      <p>Génère un DC4 pour une mission de sous-traitance avec les infos suivantes :<br>
+      Sous-traitant : Thomas Dupont, EI, SIRET 123 456 789 00012, 12 rue de la Paix 75001 Paris<br>
+      Donneur d'ordre : Freelance-Informatique.fr / Consultime SAS<br>
+      Client final : BNP Paribas SA<br>
+      Objet : Assistance technique développement data — mission CDP BI<br>
+      Montant HT : 15 000€ — TVA 20% — TTC 18 000€<br>
+      Période : 01/04/2026 au 30/06/2026</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ DC4 structuré produit</div>
+      <p>Claude génère le DC4 complet avec toutes les rubriques réglementaires remplies, prêt à mettre en forme et faire signer. Il signale aussi les champs manquants s'il en manque (ex : numéro de marché, référence commande).</p>
+    </div>
+  </div>
+
+  <h4>Exemple 2 — Transformer vos remontées Orion en specs pour les devs</h4>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Ce que vous collez dans Claude</div>
+      <p>"Voici nos remontées pour faire évoluer Orion :<br>
+      — Quand on crée une facture, le champ 'référence commande client' n'est pas obligatoire mais on l'oublie souvent et après ça coince chez le client. Il faudrait le rendre obligatoire ou au moins mettre une alerte.<br>
+      — On ne peut pas dupliquer une facture existante pour en faire une nouvelle. On doit tout ressaisir. C'est long.<br>
+      — Le PDF généré n'a pas notre logo Freelance-Informatique à jour, il y a l'ancien.<br>
+      — Quand une mission se termine, il faudrait une alerte automatique pour ne pas oublier de clôturer dans Orion."</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Spécifications structurées pour Claire et Fabien</div>
+      <p><strong>US-01 — Champ référence commande obligatoire</strong><br>
+      En tant qu'opératrice de facturation, je veux que le champ "référence commande client" soit rendu obligatoire (ou déclenche une alerte bloquante) à la création d'une facture, afin d'éviter les rejets clients en aval.<br>
+      Critère d'acceptation : impossible de valider une facture sans ce champ renseigné, ou affichage d'un warning explicite.</p>
+      <p><strong>US-02 — Duplication de facture</strong><br>
+      En tant qu'opératrice, je veux pouvoir dupliquer une facture existante pour en créer une nouvelle pré-remplie, afin de réduire le temps de saisie sur les missions récurrentes.<br>
+      Critère : bouton "Dupliquer" sur chaque facture existante, tous les champs copiés sauf date et numéro.</p>
+      <p><em>+ US-03 (logo) et US-04 (alerte fin de mission) générées de la même façon.</em></p>
+    </div>
+  </div>
+
+  <h4>Exemple 3 — Relance client impayé calibrée</h4>
+  <div class="ex-wrap">
+    <div class="ex-prompt">
+      <div class="ex-label-p">📝 Prompt envoyé</div>
+      <p>Rédige une relance email pour facture impayée. Client : Acme Corp, contact : Sophie Martin (DAF). Facture n°2026-0412 du 15/02/2026, montant 4 800€ HT. Échéance dépassée de 45 jours. C'est la 2ème relance — la 1ère était restée sans réponse. Ton ferme mais professionnel, pas agressif. Mentionner que sans retour sous 8 jours on passera à une mise en demeure.</p>
+    </div>
+    <div class="ex-output">
+      <div class="ex-label-o">✅ Email de relance produit</div>
+      <p><strong>Objet :</strong> Relance — Facture n°2026-0412 — 4 800€ HT — Échéance dépassée</p>
+      <p>Bonjour Sophie,<br><br>
+      Sauf erreur de notre part, notre facture n°2026-0412 du 15 février 2026 d'un montant de 4 800€ HT reste à ce jour sans règlement, l'échéance étant dépassée de 45 jours.<br><br>
+      Nous vous avons déjà adressé une première relance restée sans retour. Pourriez-vous nous confirmer la date prévisionnelle de paiement sous 8 jours ouvrés ?<br><br>
+      À défaut, nous serons dans l'obligation d'engager une procédure de mise en demeure.<br><br>
+      Restant disponibles pour toute question, cordialement.</p>
+    </div>
+  </div>
+
+  <h3>Construire votre skill Orion — la démarche</h3>
+  <p>Claude ne connaît pas Orion. Mais vous, oui. La meilleure façon de rendre Claude vraiment utile sur vos tâches quotidiennes : lui expliquer une fois comment ça fonctionne, et sauvegarder ça dans un skill.</p>
+
+  <p><strong>Pour démarrer, collez ça dans Claude :</strong></p>
+  <div class="cb" id="skill-orion-prompt"><pre><span class="cv">Je vais te décrire comment fonctionne notre outil de facturation Orion
+et les tâches admin récurrentes dans mon travail chez Freelance-Informatique.fr.
+
+Je veux qu'à la fin tu produises un skill réutilisable — un fichier texte
+que je pourrai uploader dans mon Projet Claude pour ne plus avoir à
+réexpliquer ce contexte à chaque conversation.
+
+Je vais te décrire :
+1. Ce qu'est Orion et comment on l'utilise (étapes clés, ce qui marche bien, ce qui coince)
+2. Les documents qu'on produit régulièrement (DC4, fiches freelance, contrats...)
+3. Les relances et la facturation (process, délais, niveaux de relance)
+4. Ce qu'on aimerait améliorer
+
+Pose-moi des questions si tu as besoin de précisions.
+Quand tu as assez d'infos, génère le skill.</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('skill-orion-prompt',this)">Copier ce prompt de démarrage</button>
+
+  <div class="success">✅ <strong>Ce que ça donnera :</strong> un fichier <code>orion-gestion.skill</code> que vous uploadez dans votre Projet Claude. À partir de là, Claude connaît votre process, vos niveaux de relance, vos documents types — et produit des résultats adaptés sans que vous ayez à tout réexpliquer.</div>
+
+  <div class="warn">⚠️ <strong>Règle de base :</strong> Ne mettez jamais de données personnelles ou confidentielles dans Claude (IBAN, données RH nominatives, mots de passe). Pour les DC4 et factures, remplacez les vrais montants par des exemples fictifs tant que vous construisez votre skill.</div>
+
+  <div class="skill-dl-block">
+    <h4>📥 Pas de skill préconfiguré pour cette fiche — c'est normal</h4>
+    <p>Orion et vos process de facturation sont propres à FI. Aucun skill générique ne peut les couvrir. La démarche recommandée : utilisez le prompt de démarrage ci-dessus pour expliquer votre réalité à Claude, et lui demander de générer votre skill Orion sur mesure. C'est la bonne approche — et c'est aussi un bon exemple de comment fonctionne la logique skill pour toute l'équipe.</p>
+    <p style="margin-top:8px">En revanche, pour les emails et relances, ce skill peut servir de base :</p>
+    <div class="skill-dl-links">
+      <a class="skill-dl-link" href="freeland-email.skill" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        freeland-email.skill
+      </a>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="sec" id="alimentation">
+  <div class="sec-title">🔧 Entretien</div>
+  <div class="sec-lead">Un skill obsolète produit des réponses fausses. Voici les trois gestes qui suffisent pour que Claude reste utile dans le temps.</div>
+
+  <h3>1 — Quand un prompt donne un résultat décevant</h3>
+  <p>Ne pas abandonner le prompt — le diagnostiquer. Collez ça dans Claude :</p>
+  <div class="cb" id="prompt-diag"><pre><span class="cv">Voici un prompt que j'ai utilisé :
+[coller le prompt]
+
+Voici le résultat obtenu (que je n'ai pas aimé) :
+[coller ou décrire le résultat]
+
+Ce que j'attendais à la place :
+[décrire en 2-3 lignes le résultat idéal]
+
+Identifie ce qui ne va pas dans le prompt et propose une version corrigée.</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('prompt-diag',this)">Copier</button>
+
+  <h3>2 — Quand Claude donne des réponses trop génériques sur un sujet</h3>
+  <p>Votre skill manque probablement d'informations précises. Ce prompt identifie ce qui manque :</p>
+  <div class="cb" id="skill-audit"><pre><span class="cv">Je travaille sur [domaine — ex: prospection commerciale FI].
+Voici ce que Claude m'a répondu quand j'ai demandé [tâche] :
+[coller la réponse obtenue]
+
+Ce qui me dérange : [trop générique / mauvais ton / infos incorrectes]
+
+Quelles informations spécifiques à mon contexte manquent probablement
+pour que tu puisses mieux répondre ? Liste-les sous forme de questions.</span></pre></div>
+  <button class="copy-btn" onclick="copyBlock('skill-audit',this)">Copier</button>
+  <p style="margin-top:8px;font-size:13px;color:#555">Les questions produites par Claude = exactement ce qu'il faut ajouter dans votre skill. Ouvrez le fichier, répondez aux questions, uploadez la version mise à jour dans votre Projet.</p>
+
+  <h3>3 — Mettre à jour un skill ou un Projet</h3>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><div class="stxt">Ouvrez le fichier <code>.skill</code> dans un éditeur texte (Notepad, TextEdit, VS Code)</div></div>
+    <div class="step"><div class="snum">2</div><div class="stxt">Modifiez le contenu — ajoutez un exemple qui marche, corrigez un tarif, retirez une référence obsolète</div></div>
+    <div class="step"><div class="snum">3</div><div class="stxt">Dans votre Projet Claude : onglet <strong>Fichiers</strong> → supprimez l'ancienne version → uploadez la nouvelle</div></div>
+    <div class="step"><div class="snum">4</div><div class="stxt">Pour un skill partagé : partagez la nouvelle version dans le dossier commun avec une note courte sur ce qui a changé</div></div>
+  </div>
+
+  <h3>Signaux d'alerte — votre skill a besoin d'une mise à jour si…</h3>
+  <ul>
+    <li>Claude cite un contact, un tarif ou un marché qui n'existe plus</li>
+    <li>Claude propose un argument qui ne correspond plus au positionnement actuel</li>
+    <li>Claude ne connaît pas un accord-cadre ou une offre signée récemment</li>
+    <li>Le format produit ne correspond plus à ce qu'on envoie en vrai</li>
+    <li>Claude invente des données sur FI/Consultime (chiffres, noms de marchés)</li>
+  </ul>
+
+  <div class="info">💡 <strong>Règle simple :</strong> si vous corrigez Claude deux fois de suite sur le même point, c'est que ce point manque dans votre skill ou vos instructions de Projet. Ajoutez-le plutôt que de le répéter à chaque conversation.</div>
+</div>
+  });
+}
+</script>
+</div>
+</body>
+</html>
